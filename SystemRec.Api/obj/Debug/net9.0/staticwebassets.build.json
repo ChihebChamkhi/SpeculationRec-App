@@ -1,0 +1,12 @@
+{
+  "Version": 1,
+  "Hash": "zcKQvr5gpmXHQIJyN39NaQUXGPNMEByUa2QlsB2PaDo=",
+  "Source": "SystemRec.Api",
+  "BasePath": "_content/SystemRec.Api",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": [],
+  "Endpoints": []
+}

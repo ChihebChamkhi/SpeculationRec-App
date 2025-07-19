@@ -1,0 +1,17 @@
+C:\Users\Chiheb\Desktop\SystemRec\SystemRec.Infrastructure\bin\Debug\net9.0\SystemRec.Infrastructure.deps.json
+C:\Users\Chiheb\Desktop\SystemRec\SystemRec.Infrastructure\bin\Debug\net9.0\SystemRec.Infrastructure.runtimeconfig.json
+C:\Users\Chiheb\Desktop\SystemRec\SystemRec.Infrastructure\bin\Debug\net9.0\SystemRec.Infrastructure.dll
+C:\Users\Chiheb\Desktop\SystemRec\SystemRec.Infrastructure\bin\Debug\net9.0\SystemRec.Infrastructure.pdb
+C:\Users\Chiheb\Desktop\SystemRec\SystemRec.Infrastructure\bin\Debug\net9.0\SystemRec.Core.dll
+C:\Users\Chiheb\Desktop\SystemRec\SystemRec.Infrastructure\bin\Debug\net9.0\SystemRec.Core.pdb
+C:\Users\Chiheb\Desktop\SystemRec\SystemRec.Infrastructure\obj\Debug\net9.0\SystemRec.Infrastructure.csproj.AssemblyReference.cache
+C:\Users\Chiheb\Desktop\SystemRec\SystemRec.Infrastructure\obj\Debug\net9.0\SystemRec.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Chiheb\Desktop\SystemRec\SystemRec.Infrastructure\obj\Debug\net9.0\SystemRec.Infrastructure.AssemblyInfoInputs.cache
+C:\Users\Chiheb\Desktop\SystemRec\SystemRec.Infrastructure\obj\Debug\net9.0\SystemRec.Infrastructure.AssemblyInfo.cs
+C:\Users\Chiheb\Desktop\SystemRec\SystemRec.Infrastructure\obj\Debug\net9.0\SystemRec.Infrastructure.csproj.CoreCompileInputs.cache
+C:\Users\Chiheb\Desktop\SystemRec\SystemRec.Infrastructure\obj\Debug\net9.0\SystemRe.9E6E2940.Up2Date
+C:\Users\Chiheb\Desktop\SystemRec\SystemRec.Infrastructure\obj\Debug\net9.0\SystemRec.Infrastructure.dll
+C:\Users\Chiheb\Desktop\SystemRec\SystemRec.Infrastructure\obj\Debug\net9.0\refint\SystemRec.Infrastructure.dll
+C:\Users\Chiheb\Desktop\SystemRec\SystemRec.Infrastructure\obj\Debug\net9.0\SystemRec.Infrastructure.pdb
+C:\Users\Chiheb\Desktop\SystemRec\SystemRec.Infrastructure\obj\Debug\net9.0\SystemRec.Infrastructure.genruntimeconfig.cache
+C:\Users\Chiheb\Desktop\SystemRec\SystemRec.Infrastructure\obj\Debug\net9.0\ref\SystemRec.Infrastructure.dll
