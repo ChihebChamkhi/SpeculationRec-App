@@ -1,6 +1,8 @@
 using Microsoft.EntityFrameworkCore;
 using SystemRec.Infrastructure.Persistence.Context;
 using System.Text.Json.Serialization;
+using SystemRec.Core.Interfaces;
+using SystemRec.Infrastructure.Repositories;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -19,6 +21,15 @@ builder.Services.AddDbContext<SystemRecDbContext>(options =>
                            Integrated Security=true;
                            MultipleActiveResultSets=true")
            .UseLazyLoadingProxies());
+
+
+// Add UnitOfWork and Generic Repository Dependency Injection
+builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
+builder.Services.AddScoped(typeof(IRepository<>), typeof(GenericRepository<>));
+
+
+//  Register AutoMapper
+builder.Services.AddAutoMapper(AppDomain.CurrentDomain.GetAssemblies());
 
 
 builder.Services.AddEndpointsApiExplorer();

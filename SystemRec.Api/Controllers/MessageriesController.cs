@@ -1,7 +1,8 @@
-﻿using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
+﻿using AutoMapper;
+using Microsoft.AspNetCore.Mvc;
+using SystemRec.Api.DTOs;
 using SystemRec.Core.Domain.Entities;
-using SystemRec.Infrastructure.Persistence.Context;
+using SystemRec.Core.Interfaces;
 
 namespace SystemRec.Api.Controllers
 {
@@ -9,70 +10,96 @@ namespace SystemRec.Api.Controllers
     [ApiController]
     public class MessageriesController : ControllerBase
     {
-        private readonly SystemRecDbContext _context;
+        private readonly IUnitOfWork _unitOfWork;
+        private readonly IMapper _mapper;
 
-        public MessageriesController(SystemRecDbContext context)
+        public MessageriesController(IUnitOfWork unitOfWork, IMapper mapper)
         {
-            _context = context;
+            _unitOfWork = unitOfWork;
+            _mapper = mapper;
         }
 
-        // GET: api/messageries
+        //  GET all active Messageries
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<Messagerie>>> GetMessageries()
+        public async Task<ActionResult<IEnumerable<MessagerieDto>>> GetAll()
         {
-            return await _context.Messageries.ToListAsync();
+            var list = await _unitOfWork.Repository<Messagerie>()
+                .GetAllAsync(m => m.IsActif);
+
+            return Ok(_mapper.Map<IEnumerable<MessagerieDto>>(list));
         }
 
-        // GET: api/messageries/{id}
+        //  GET by ID
         [HttpGet("{id}")]
-        public async Task<ActionResult<Messagerie>> GetMessagerie(Guid id)
+        public async Task<ActionResult<MessagerieDto>> Get(Guid id)
         {
-            var messagerie = await _context.Messageries.FindAsync(id);
-            return messagerie == null ? NotFound() : messagerie;
+            var entity = await _unitOfWork.Repository<Messagerie>().GetByIdAsync(id);
+            if (entity == null || !entity.IsActif) return NotFound();
+
+            return Ok(_mapper.Map<MessagerieDto>(entity));
         }
 
-        // POST: api/messageries
+        //  GET Messageries by Utilisateur
+        [HttpGet("ByUtilisateur/{utilisateurId}")]
+        public async Task<ActionResult<IEnumerable<MessagerieDto>>> GetByUtilisateur(Guid utilisateurId)
+        {
+            var list = await _unitOfWork.Repository<Messagerie>()
+                .GetAllAsync(m => m.FKUtilisateur == utilisateurId && m.IsActif);
+
+            return Ok(_mapper.Map<IEnumerable<MessagerieDto>>(list));
+        }
+
+        //  GET Messageries by Speculation
+        [HttpGet("BySpeculation/{speculationId}")]
+        public async Task<ActionResult<IEnumerable<MessagerieDto>>> GetBySpeculation(Guid speculationId)
+        {
+            var list = await _unitOfWork.Repository<Messagerie>()
+                .GetAllAsync(m => m.FKSpeculation == speculationId && m.IsActif);
+
+            return Ok(_mapper.Map<IEnumerable<MessagerieDto>>(list));
+        }
+
+        //  POST
         [HttpPost]
-        public async Task<ActionResult<Messagerie>> PostMessagerie(Messagerie messagerie)
+        public async Task<ActionResult<MessagerieDto>> Create([FromBody] MessagerieDto dto)
         {
-            messagerie.Id = Guid.NewGuid(); // Auto-generate ID
-            _context.Messageries.Add(messagerie);
-            await _context.SaveChangesAsync();
+            var entity = _mapper.Map<Messagerie>(dto);
+            entity.Id = Guid.NewGuid();
 
-            return CreatedAtAction(nameof(GetMessagerie), new { id = messagerie.Id }, messagerie);
+            await _unitOfWork.Repository<Messagerie>().AddAsync(entity);
+            await _unitOfWork.SaveAsync();
+
+            return CreatedAtAction(nameof(Get), new { id = entity.Id }, _mapper.Map<MessagerieDto>(entity));
         }
 
-        // PUT: api/messageries/{id}
+        //  PUT
         [HttpPut("{id}")]
-        public async Task<IActionResult> PutMessagerie(Guid id, Messagerie messagerie)
+        public async Task<IActionResult> Update(Guid id, [FromBody] MessagerieDto dto)
         {
-            if (id != messagerie.Id) return BadRequest();
+            if (id != dto.Id) return BadRequest("ID mismatch.");
 
-            _context.Entry(messagerie).State = EntityState.Modified;
+            var entity = await _unitOfWork.Repository<Messagerie>().GetByIdAsync(id);
+            if (entity == null) return NotFound();
 
-            try
-            {
-                await _context.SaveChangesAsync();
-            }
-            catch (DbUpdateConcurrencyException)
-            {
-                if (!_context.Messageries.Any(m => m.Id == id))
-                    return NotFound();
-                throw;
-            }
+            _mapper.Map(dto, entity);
+            _unitOfWork.Repository<Messagerie>().Update(entity);
+
+            await _unitOfWork.SaveAsync();
 
             return NoContent();
         }
 
-        // DELETE: api/messageries/{id}
+        //  DELETE 
         [HttpDelete("{id}")]
-        public async Task<IActionResult> DeleteMessagerie(Guid id)
+        public async Task<IActionResult> Delete(Guid id)
         {
-            var messagerie = await _context.Messageries.FindAsync(id);
-            if (messagerie == null) return NotFound();
+            var entity = await _unitOfWork.Repository<Messagerie>().GetByIdAsync(id);
+            if (entity == null) return NotFound();
 
-            _context.Messageries.Remove(messagerie);
-            await _context.SaveChangesAsync();
+            entity.IsActif = false;
+            _unitOfWork.Repository<Messagerie>().Update(entity);
+
+            await _unitOfWork.SaveAsync();
 
             return NoContent();
         }

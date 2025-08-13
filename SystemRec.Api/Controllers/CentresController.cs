@@ -1,7 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
 using SystemRec.Core.Domain.Entities;
-using SystemRec.Infrastructure.Persistence.Context;
+using SystemRec.Core.Interfaces;
 
 namespace SystemRec.Api.Controllers
 {
@@ -9,70 +8,73 @@ namespace SystemRec.Api.Controllers
     [ApiController]
     public class CentresController : ControllerBase
     {
-        private readonly SystemRecDbContext _context;
+        private readonly IUnitOfWork _unitOfWork;
 
-        public CentresController(SystemRecDbContext context)
+        public CentresController(IUnitOfWork unitOfWork)
         {
-            _context = context;
+            _unitOfWork = unitOfWork;
         }
 
-        // GET: api/centres
+        //  GET all active Centres
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<Centre>>> GetCentres()
+        public async Task<ActionResult<IEnumerable<Centre>>> GetAll()
         {
-            return await _context.Centres.ToListAsync();
+            var list = await _unitOfWork.Repository<Centre>().GetAllAsync(c => c.IsActif);
+            return Ok(list);
         }
 
-        // GET: api/centres/{id}
+        //  GET Centre by Id
         [HttpGet("{id}")]
-        public async Task<ActionResult<Centre>> GetCentre(Guid id)
+        public async Task<ActionResult<Centre>> Get(Guid id)
         {
-            var centre = await _context.Centres.FindAsync(id);
-            return centre == null ? NotFound() : centre;
+            var entity = await _unitOfWork.Repository<Centre>().GetByIdAsync(id);
+            if (entity == null || !entity.IsActif) return NotFound();
+
+            return Ok(entity);
         }
 
-        // POST: api/centres
+        //  POST create new Centre
         [HttpPost]
-        public async Task<ActionResult<Centre>> PostCentre(Centre centre)
+        public async Task<ActionResult<Centre>> Create([FromBody] Centre entity)
         {
-            centre.Id = Guid.NewGuid(); // Auto-generate ID
-            _context.Centres.Add(centre);
-            await _context.SaveChangesAsync();
+            entity.Id = Guid.NewGuid();
+            entity.IsActif = true;
 
-            return CreatedAtAction(nameof(GetCentre), new { id = centre.Id }, centre);
+            await _unitOfWork.Repository<Centre>().AddAsync(entity);
+            await _unitOfWork.SaveAsync();
+
+            return CreatedAtAction(nameof(Get), new { id = entity.Id }, entity);
         }
 
-        // PUT: api/centres/{id}
+        //  PUT update Centre
         [HttpPut("{id}")]
-        public async Task<IActionResult> PutCentre(Guid id, Centre centre)
+        public async Task<IActionResult> Update(Guid id, [FromBody] Centre entity)
         {
-            if (id != centre.Id) return BadRequest();
+            if (id != entity.Id) return BadRequest("ID mismatch.");
 
-            _context.Entry(centre).State = EntityState.Modified;
+            var existing = await _unitOfWork.Repository<Centre>().GetByIdAsync(id);
+            if (existing == null) return NotFound();
 
-            try
-            {
-                await _context.SaveChangesAsync();
-            }
-            catch (DbUpdateConcurrencyException)
-            {
-                if (!_context.Centres.Any(c => c.Id == id))
-                    return NotFound();
-                throw;
-            }
+            existing.Label = entity.Label;
+            existing.Code = entity.Code;
+            existing.IsActif = entity.IsActif;
+
+            _unitOfWork.Repository<Centre>().Update(existing);
+            await _unitOfWork.SaveAsync();
 
             return NoContent();
         }
 
-        // DELETE: api/centres/{id}
+        // DELETE (soft delete) Centre
         [HttpDelete("{id}")]
-        public async Task<IActionResult> DeleteCentre(Guid id)
+        public async Task<IActionResult> Delete(Guid id)
         {
-            var centre = await _context.Centres.FindAsync(id);
-            if (centre == null) return NotFound();
+            var entity = await _unitOfWork.Repository<Centre>().GetByIdAsync(id);
+            if (entity == null) return NotFound();
 
-            _context.Centres.Remove(centre);
-            await _context.SaveChangesAsync();
+            entity.IsActif = false;
+            _unitOfWork.Repository<Centre>().Update(entity);
+            await _unitOfWork.SaveAsync();
 
             return NoContent();
         }

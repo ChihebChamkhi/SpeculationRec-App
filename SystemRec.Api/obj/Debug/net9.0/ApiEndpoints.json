@@ -9,7 +9,7 @@
     "Parameters": [],
     "ReturnTypes": [
       {
-        "Type": "System.Collections.Generic.IEnumerable\u00601[[SystemRec.Core.Domain.Entities.Article, SystemRec.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "Type": "System.Collections.Generic.IEnumerable\u00601[[SystemRec.Api.DTOs.ArticleDto, SystemRec.Api, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
         "MediaTypes": [
           "text/plain",
           "application/json",
@@ -21,21 +21,21 @@
   },
   {
     "ContainingType": "SystemRec.Api.Controllers.ArticlesController",
-    "Method": "PostArticle",
+    "Method": "CreateArticle",
     "RelativePath": "SystemRec/Articles",
     "HttpMethod": "POST",
     "IsController": true,
     "Order": 0,
     "Parameters": [
       {
-        "Name": "article",
-        "Type": "SystemRec.Core.Domain.Entities.Article",
+        "Name": "dto",
+        "Type": "SystemRec.Api.DTOs.ArticleDto",
         "IsRequired": true
       }
     ],
     "ReturnTypes": [
       {
-        "Type": "SystemRec.Core.Domain.Entities.Article",
+        "Type": "SystemRec.Api.DTOs.ArticleDto",
         "MediaTypes": [
           "text/plain",
           "application/json",
@@ -61,7 +61,7 @@
     ],
     "ReturnTypes": [
       {
-        "Type": "SystemRec.Core.Domain.Entities.Article",
+        "Type": "SystemRec.Api.DTOs.ArticleDto",
         "MediaTypes": [
           "text/plain",
           "application/json",
@@ -73,7 +73,7 @@
   },
   {
     "ContainingType": "SystemRec.Api.Controllers.ArticlesController",
-    "Method": "PutArticle",
+    "Method": "UpdateArticle",
     "RelativePath": "SystemRec/Articles/{id}",
     "HttpMethod": "PUT",
     "IsController": true,
@@ -85,8 +85,8 @@
         "IsRequired": true
       },
       {
-        "Name": "article",
-        "Type": "SystemRec.Core.Domain.Entities.Article",
+        "Name": "dto",
+        "Type": "SystemRec.Api.DTOs.ArticleDto",
         "IsRequired": true
       }
     ],
@@ -109,8 +109,34 @@
     "ReturnTypes": []
   },
   {
+    "ContainingType": "SystemRec.Api.Controllers.ArticlesController",
+    "Method": "GetBySpeculation",
+    "RelativePath": "SystemRec/Articles/BySpeculation/{speculationId}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "speculationId",
+        "Type": "System.Guid",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.IEnumerable\u00601[[SystemRec.Api.DTOs.ArticleDto, SystemRec.Api, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
     "ContainingType": "SystemRec.Api.Controllers.CentresController",
-    "Method": "GetCentres",
+    "Method": "GetAll",
     "RelativePath": "SystemRec/Centres",
     "HttpMethod": "GET",
     "IsController": true,
@@ -130,14 +156,14 @@
   },
   {
     "ContainingType": "SystemRec.Api.Controllers.CentresController",
-    "Method": "PostCentre",
+    "Method": "Create",
     "RelativePath": "SystemRec/Centres",
     "HttpMethod": "POST",
     "IsController": true,
     "Order": 0,
     "Parameters": [
       {
-        "Name": "centre",
+        "Name": "entity",
         "Type": "SystemRec.Core.Domain.Entities.Centre",
         "IsRequired": true
       }
@@ -156,7 +182,7 @@
   },
   {
     "ContainingType": "SystemRec.Api.Controllers.CentresController",
-    "Method": "GetCentre",
+    "Method": "Get",
     "RelativePath": "SystemRec/Centres/{id}",
     "HttpMethod": "GET",
     "IsController": true,
@@ -182,7 +208,7 @@
   },
   {
     "ContainingType": "SystemRec.Api.Controllers.CentresController",
-    "Method": "PutCentre",
+    "Method": "Update",
     "RelativePath": "SystemRec/Centres/{id}",
     "HttpMethod": "PUT",
     "IsController": true,
@@ -194,7 +220,7 @@
         "IsRequired": true
       },
       {
-        "Name": "centre",
+        "Name": "entity",
         "Type": "SystemRec.Core.Domain.Entities.Centre",
         "IsRequired": true
       }
@@ -203,7 +229,7 @@
   },
   {
     "ContainingType": "SystemRec.Api.Controllers.CentresController",
-    "Method": "DeleteCentre",
+    "Method": "Delete",
     "RelativePath": "SystemRec/Centres/{id}",
     "HttpMethod": "DELETE",
     "IsController": true,
@@ -219,7 +245,7 @@
   },
   {
     "ContainingType": "SystemRec.Api.Controllers.CentreSpeculationsController",
-    "Method": "GetCentreSpeculations",
+    "Method": "GetAll",
     "RelativePath": "SystemRec/CentreSpeculations",
     "HttpMethod": "GET",
     "IsController": true,
@@ -227,7 +253,7 @@
     "Parameters": [],
     "ReturnTypes": [
       {
-        "Type": "System.Collections.Generic.IEnumerable\u00601[[SystemRec.Core.Domain.Entities.CentreSpeculation, SystemRec.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "Type": "System.Collections.Generic.IEnumerable\u00601[[SystemRec.Api.DTOs.CentreSpeculationDto, SystemRec.Api, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
         "MediaTypes": [
           "text/plain",
           "application/json",
@@ -239,21 +265,21 @@
   },
   {
     "ContainingType": "SystemRec.Api.Controllers.CentreSpeculationsController",
-    "Method": "PostCentreSpeculation",
+    "Method": "Create",
     "RelativePath": "SystemRec/CentreSpeculations",
     "HttpMethod": "POST",
     "IsController": true,
     "Order": 0,
     "Parameters": [
       {
-        "Name": "centreSpeculation",
-        "Type": "SystemRec.Core.Domain.Entities.CentreSpeculation",
+        "Name": "dto",
+        "Type": "SystemRec.Api.DTOs.CentreSpeculationDto",
         "IsRequired": true
       }
     ],
     "ReturnTypes": [
       {
-        "Type": "SystemRec.Core.Domain.Entities.CentreSpeculation",
+        "Type": "SystemRec.Api.DTOs.CentreSpeculationDto",
         "MediaTypes": [
           "text/plain",
           "application/json",
@@ -265,7 +291,7 @@
   },
   {
     "ContainingType": "SystemRec.Api.Controllers.CentreSpeculationsController",
-    "Method": "GetCentreSpeculation",
+    "Method": "Get",
     "RelativePath": "SystemRec/CentreSpeculations/{id}",
     "HttpMethod": "GET",
     "IsController": true,
@@ -279,7 +305,7 @@
     ],
     "ReturnTypes": [
       {
-        "Type": "SystemRec.Core.Domain.Entities.CentreSpeculation",
+        "Type": "SystemRec.Api.DTOs.CentreSpeculationDto",
         "MediaTypes": [
           "text/plain",
           "application/json",
@@ -291,7 +317,7 @@
   },
   {
     "ContainingType": "SystemRec.Api.Controllers.CentreSpeculationsController",
-    "Method": "PutCentreSpeculation",
+    "Method": "Update",
     "RelativePath": "SystemRec/CentreSpeculations/{id}",
     "HttpMethod": "PUT",
     "IsController": true,
@@ -303,8 +329,8 @@
         "IsRequired": true
       },
       {
-        "Name": "centreSpeculation",
-        "Type": "SystemRec.Core.Domain.Entities.CentreSpeculation",
+        "Name": "dto",
+        "Type": "SystemRec.Api.DTOs.CentreSpeculationDto",
         "IsRequired": true
       }
     ],
@@ -312,7 +338,7 @@
   },
   {
     "ContainingType": "SystemRec.Api.Controllers.CentreSpeculationsController",
-    "Method": "DeleteCentreSpeculation",
+    "Method": "Delete",
     "RelativePath": "SystemRec/CentreSpeculations/{id}",
     "HttpMethod": "DELETE",
     "IsController": true,
@@ -327,8 +353,60 @@
     "ReturnTypes": []
   },
   {
+    "ContainingType": "SystemRec.Api.Controllers.CentreSpeculationsController",
+    "Method": "GetByCentre",
+    "RelativePath": "SystemRec/CentreSpeculations/ByCentre/{centreId}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "centreId",
+        "Type": "System.Guid",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.IEnumerable\u00601[[SystemRec.Api.DTOs.CentreSpeculationDto, SystemRec.Api, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "SystemRec.Api.Controllers.CentreSpeculationsController",
+    "Method": "GetBySpeculation",
+    "RelativePath": "SystemRec/CentreSpeculations/BySpeculation/{speculationId}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "speculationId",
+        "Type": "System.Guid",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.IEnumerable\u00601[[SystemRec.Api.DTOs.CentreSpeculationDto, SystemRec.Api, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
     "ContainingType": "SystemRec.Api.Controllers.FicheReclamationsController",
-    "Method": "GetFicheReclamations",
+    "Method": "GetAll",
     "RelativePath": "SystemRec/FicheReclamations",
     "HttpMethod": "GET",
     "IsController": true,
@@ -336,7 +414,7 @@
     "Parameters": [],
     "ReturnTypes": [
       {
-        "Type": "System.Collections.Generic.IEnumerable\u00601[[SystemRec.Core.Domain.Entities.FicheReclamation, SystemRec.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "Type": "System.Collections.Generic.IEnumerable\u00601[[SystemRec.Api.DTOs.FicheReclamationDto, SystemRec.Api, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
         "MediaTypes": [
           "text/plain",
           "application/json",
@@ -348,21 +426,21 @@
   },
   {
     "ContainingType": "SystemRec.Api.Controllers.FicheReclamationsController",
-    "Method": "PostFicheReclamation",
+    "Method": "Create",
     "RelativePath": "SystemRec/FicheReclamations",
     "HttpMethod": "POST",
     "IsController": true,
     "Order": 0,
     "Parameters": [
       {
-        "Name": "ficheReclamation",
-        "Type": "SystemRec.Core.Domain.Entities.FicheReclamation",
+        "Name": "dto",
+        "Type": "SystemRec.Api.DTOs.FicheReclamationDto",
         "IsRequired": true
       }
     ],
     "ReturnTypes": [
       {
-        "Type": "SystemRec.Core.Domain.Entities.FicheReclamation",
+        "Type": "SystemRec.Api.DTOs.FicheReclamationDto",
         "MediaTypes": [
           "text/plain",
           "application/json",
@@ -374,7 +452,7 @@
   },
   {
     "ContainingType": "SystemRec.Api.Controllers.FicheReclamationsController",
-    "Method": "GetFicheReclamation",
+    "Method": "Get",
     "RelativePath": "SystemRec/FicheReclamations/{id}",
     "HttpMethod": "GET",
     "IsController": true,
@@ -388,7 +466,7 @@
     ],
     "ReturnTypes": [
       {
-        "Type": "SystemRec.Core.Domain.Entities.FicheReclamation",
+        "Type": "SystemRec.Api.DTOs.FicheReclamationDto",
         "MediaTypes": [
           "text/plain",
           "application/json",
@@ -400,7 +478,7 @@
   },
   {
     "ContainingType": "SystemRec.Api.Controllers.FicheReclamationsController",
-    "Method": "PutFicheReclamation",
+    "Method": "Update",
     "RelativePath": "SystemRec/FicheReclamations/{id}",
     "HttpMethod": "PUT",
     "IsController": true,
@@ -412,8 +490,8 @@
         "IsRequired": true
       },
       {
-        "Name": "ficheReclamation",
-        "Type": "SystemRec.Core.Domain.Entities.FicheReclamation",
+        "Name": "dto",
+        "Type": "SystemRec.Api.DTOs.FicheReclamationDto",
         "IsRequired": true
       }
     ],
@@ -421,7 +499,7 @@
   },
   {
     "ContainingType": "SystemRec.Api.Controllers.FicheReclamationsController",
-    "Method": "DeleteFicheReclamation",
+    "Method": "Delete",
     "RelativePath": "SystemRec/FicheReclamations/{id}",
     "HttpMethod": "DELETE",
     "IsController": true,
@@ -436,8 +514,86 @@
     "ReturnTypes": []
   },
   {
+    "ContainingType": "SystemRec.Api.Controllers.FicheReclamationsController",
+    "Method": "GetByCentreSpeculation",
+    "RelativePath": "SystemRec/FicheReclamations/ByCentreSpeculation/{centreSpeculationId}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "centreSpeculationId",
+        "Type": "System.Guid",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.IEnumerable\u00601[[SystemRec.Api.DTOs.FicheReclamationDto, SystemRec.Api, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "SystemRec.Api.Controllers.FicheReclamationsController",
+    "Method": "GetByRecSousType",
+    "RelativePath": "SystemRec/FicheReclamations/ByRecSousType/{recSousTypeId}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "recSousTypeId",
+        "Type": "System.Guid",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.IEnumerable\u00601[[SystemRec.Api.DTOs.FicheReclamationDto, SystemRec.Api, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "SystemRec.Api.Controllers.FicheReclamationsController",
+    "Method": "GetByUsine",
+    "RelativePath": "SystemRec/FicheReclamations/ByUsine/{usineId}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "usineId",
+        "Type": "System.Guid",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.IEnumerable\u00601[[SystemRec.Api.DTOs.FicheReclamationDto, SystemRec.Api, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
     "ContainingType": "SystemRec.Api.Controllers.MessageriesController",
-    "Method": "GetMessageries",
+    "Method": "GetAll",
     "RelativePath": "SystemRec/Messageries",
     "HttpMethod": "GET",
     "IsController": true,
@@ -445,7 +601,7 @@
     "Parameters": [],
     "ReturnTypes": [
       {
-        "Type": "System.Collections.Generic.IEnumerable\u00601[[SystemRec.Core.Domain.Entities.Messagerie, SystemRec.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "Type": "System.Collections.Generic.IEnumerable\u00601[[SystemRec.Api.DTOs.MessagerieDto, SystemRec.Api, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
         "MediaTypes": [
           "text/plain",
           "application/json",
@@ -457,21 +613,21 @@
   },
   {
     "ContainingType": "SystemRec.Api.Controllers.MessageriesController",
-    "Method": "PostMessagerie",
+    "Method": "Create",
     "RelativePath": "SystemRec/Messageries",
     "HttpMethod": "POST",
     "IsController": true,
     "Order": 0,
     "Parameters": [
       {
-        "Name": "messagerie",
-        "Type": "SystemRec.Core.Domain.Entities.Messagerie",
+        "Name": "dto",
+        "Type": "SystemRec.Api.DTOs.MessagerieDto",
         "IsRequired": true
       }
     ],
     "ReturnTypes": [
       {
-        "Type": "SystemRec.Core.Domain.Entities.Messagerie",
+        "Type": "SystemRec.Api.DTOs.MessagerieDto",
         "MediaTypes": [
           "text/plain",
           "application/json",
@@ -483,7 +639,7 @@
   },
   {
     "ContainingType": "SystemRec.Api.Controllers.MessageriesController",
-    "Method": "GetMessagerie",
+    "Method": "Get",
     "RelativePath": "SystemRec/Messageries/{id}",
     "HttpMethod": "GET",
     "IsController": true,
@@ -497,7 +653,7 @@
     ],
     "ReturnTypes": [
       {
-        "Type": "SystemRec.Core.Domain.Entities.Messagerie",
+        "Type": "SystemRec.Api.DTOs.MessagerieDto",
         "MediaTypes": [
           "text/plain",
           "application/json",
@@ -509,7 +665,7 @@
   },
   {
     "ContainingType": "SystemRec.Api.Controllers.MessageriesController",
-    "Method": "PutMessagerie",
+    "Method": "Update",
     "RelativePath": "SystemRec/Messageries/{id}",
     "HttpMethod": "PUT",
     "IsController": true,
@@ -521,8 +677,8 @@
         "IsRequired": true
       },
       {
-        "Name": "messagerie",
-        "Type": "SystemRec.Core.Domain.Entities.Messagerie",
+        "Name": "dto",
+        "Type": "SystemRec.Api.DTOs.MessagerieDto",
         "IsRequired": true
       }
     ],
@@ -530,7 +686,7 @@
   },
   {
     "ContainingType": "SystemRec.Api.Controllers.MessageriesController",
-    "Method": "DeleteMessagerie",
+    "Method": "Delete",
     "RelativePath": "SystemRec/Messageries/{id}",
     "HttpMethod": "DELETE",
     "IsController": true,
@@ -545,8 +701,60 @@
     "ReturnTypes": []
   },
   {
+    "ContainingType": "SystemRec.Api.Controllers.MessageriesController",
+    "Method": "GetBySpeculation",
+    "RelativePath": "SystemRec/Messageries/BySpeculation/{speculationId}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "speculationId",
+        "Type": "System.Guid",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.IEnumerable\u00601[[SystemRec.Api.DTOs.MessagerieDto, SystemRec.Api, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "SystemRec.Api.Controllers.MessageriesController",
+    "Method": "GetByUtilisateur",
+    "RelativePath": "SystemRec/Messageries/ByUtilisateur/{utilisateurId}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "utilisateurId",
+        "Type": "System.Guid",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.IEnumerable\u00601[[SystemRec.Api.DTOs.MessagerieDto, SystemRec.Api, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
     "ContainingType": "SystemRec.Api.Controllers.RecSousTypesController",
-    "Method": "GetRecSousTypes",
+    "Method": "GetAll",
     "RelativePath": "SystemRec/RecSousTypes",
     "HttpMethod": "GET",
     "IsController": true,
@@ -554,7 +762,7 @@
     "Parameters": [],
     "ReturnTypes": [
       {
-        "Type": "System.Collections.Generic.IEnumerable\u00601[[SystemRec.Core.Domain.Entities.RecSousType, SystemRec.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "Type": "System.Collections.Generic.IEnumerable\u00601[[SystemRec.Api.DTOs.RecSousTypeDto, SystemRec.Api, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
         "MediaTypes": [
           "text/plain",
           "application/json",
@@ -566,21 +774,21 @@
   },
   {
     "ContainingType": "SystemRec.Api.Controllers.RecSousTypesController",
-    "Method": "PostRecSousType",
+    "Method": "Create",
     "RelativePath": "SystemRec/RecSousTypes",
     "HttpMethod": "POST",
     "IsController": true,
     "Order": 0,
     "Parameters": [
       {
-        "Name": "recSousType",
-        "Type": "SystemRec.Core.Domain.Entities.RecSousType",
+        "Name": "dto",
+        "Type": "SystemRec.Api.DTOs.RecSousTypeDto",
         "IsRequired": true
       }
     ],
     "ReturnTypes": [
       {
-        "Type": "SystemRec.Core.Domain.Entities.RecSousType",
+        "Type": "SystemRec.Api.DTOs.RecSousTypeDto",
         "MediaTypes": [
           "text/plain",
           "application/json",
@@ -592,7 +800,7 @@
   },
   {
     "ContainingType": "SystemRec.Api.Controllers.RecSousTypesController",
-    "Method": "GetRecSousType",
+    "Method": "Get",
     "RelativePath": "SystemRec/RecSousTypes/{id}",
     "HttpMethod": "GET",
     "IsController": true,
@@ -606,7 +814,7 @@
     ],
     "ReturnTypes": [
       {
-        "Type": "SystemRec.Core.Domain.Entities.RecSousType",
+        "Type": "SystemRec.Api.DTOs.RecSousTypeDto",
         "MediaTypes": [
           "text/plain",
           "application/json",
@@ -618,7 +826,7 @@
   },
   {
     "ContainingType": "SystemRec.Api.Controllers.RecSousTypesController",
-    "Method": "PutRecSousType",
+    "Method": "Update",
     "RelativePath": "SystemRec/RecSousTypes/{id}",
     "HttpMethod": "PUT",
     "IsController": true,
@@ -630,8 +838,8 @@
         "IsRequired": true
       },
       {
-        "Name": "recSousType",
-        "Type": "SystemRec.Core.Domain.Entities.RecSousType",
+        "Name": "dto",
+        "Type": "SystemRec.Api.DTOs.RecSousTypeDto",
         "IsRequired": true
       }
     ],
@@ -639,7 +847,7 @@
   },
   {
     "ContainingType": "SystemRec.Api.Controllers.RecSousTypesController",
-    "Method": "DeleteRecSousType",
+    "Method": "Delete",
     "RelativePath": "SystemRec/RecSousTypes/{id}",
     "HttpMethod": "DELETE",
     "IsController": true,
@@ -652,10 +860,62 @@
       }
     ],
     "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SystemRec.Api.Controllers.RecSousTypesController",
+    "Method": "GetBySousType",
+    "RelativePath": "SystemRec/RecSousTypes/BySousType/{sousTypeId}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "sousTypeId",
+        "Type": "System.Guid",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.IEnumerable\u00601[[SystemRec.Api.DTOs.RecSousTypeDto, SystemRec.Api, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "SystemRec.Api.Controllers.RecSousTypesController",
+    "Method": "GetByTypeReclamation",
+    "RelativePath": "SystemRec/RecSousTypes/ByTypeReclamation/{typeReclamationId}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "typeReclamationId",
+        "Type": "System.Guid",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.IEnumerable\u00601[[SystemRec.Api.DTOs.RecSousTypeDto, SystemRec.Api, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
   },
   {
     "ContainingType": "SystemRec.Api.Controllers.SousTypesController",
-    "Method": "GetSousTypes",
+    "Method": "GetAll",
     "RelativePath": "SystemRec/SousTypes",
     "HttpMethod": "GET",
     "IsController": true,
@@ -675,14 +935,14 @@
   },
   {
     "ContainingType": "SystemRec.Api.Controllers.SousTypesController",
-    "Method": "PostSousType",
+    "Method": "Create",
     "RelativePath": "SystemRec/SousTypes",
     "HttpMethod": "POST",
     "IsController": true,
     "Order": 0,
     "Parameters": [
       {
-        "Name": "sousType",
+        "Name": "entity",
         "Type": "SystemRec.Core.Domain.Entities.SousType",
         "IsRequired": true
       }
@@ -701,7 +961,7 @@
   },
   {
     "ContainingType": "SystemRec.Api.Controllers.SousTypesController",
-    "Method": "GetSousType",
+    "Method": "Get",
     "RelativePath": "SystemRec/SousTypes/{id}",
     "HttpMethod": "GET",
     "IsController": true,
@@ -727,7 +987,7 @@
   },
   {
     "ContainingType": "SystemRec.Api.Controllers.SousTypesController",
-    "Method": "PutSousType",
+    "Method": "Update",
     "RelativePath": "SystemRec/SousTypes/{id}",
     "HttpMethod": "PUT",
     "IsController": true,
@@ -739,7 +999,7 @@
         "IsRequired": true
       },
       {
-        "Name": "sousType",
+        "Name": "entity",
         "Type": "SystemRec.Core.Domain.Entities.SousType",
         "IsRequired": true
       }
@@ -748,7 +1008,7 @@
   },
   {
     "ContainingType": "SystemRec.Api.Controllers.SousTypesController",
-    "Method": "DeleteSousType",
+    "Method": "Delete",
     "RelativePath": "SystemRec/SousTypes/{id}",
     "HttpMethod": "DELETE",
     "IsController": true,
@@ -772,7 +1032,7 @@
     "Parameters": [],
     "ReturnTypes": [
       {
-        "Type": "System.Collections.Generic.IEnumerable\u00601[[SystemRec.Core.Domain.Entities.Speculation, SystemRec.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "Type": "System.Collections.Generic.IEnumerable\u00601[[SystemRec.Api.DTOs.SpeculationDto, SystemRec.Api, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
         "MediaTypes": [
           "text/plain",
           "application/json",
@@ -784,21 +1044,21 @@
   },
   {
     "ContainingType": "SystemRec.Api.Controllers.SpeculationsController",
-    "Method": "PostSpeculation",
+    "Method": "CreateSpeculation",
     "RelativePath": "SystemRec/Speculations",
     "HttpMethod": "POST",
     "IsController": true,
     "Order": 0,
     "Parameters": [
       {
-        "Name": "speculation",
-        "Type": "SystemRec.Core.Domain.Entities.Speculation",
+        "Name": "dto",
+        "Type": "SystemRec.Api.DTOs.SpeculationDto",
         "IsRequired": true
       }
     ],
     "ReturnTypes": [
       {
-        "Type": "SystemRec.Core.Domain.Entities.Speculation",
+        "Type": "SystemRec.Api.DTOs.SpeculationDto",
         "MediaTypes": [
           "text/plain",
           "application/json",
@@ -824,7 +1084,7 @@
     ],
     "ReturnTypes": [
       {
-        "Type": "SystemRec.Core.Domain.Entities.Speculation",
+        "Type": "SystemRec.Api.DTOs.SpeculationDto",
         "MediaTypes": [
           "text/plain",
           "application/json",
@@ -836,7 +1096,7 @@
   },
   {
     "ContainingType": "SystemRec.Api.Controllers.SpeculationsController",
-    "Method": "PutSpeculation",
+    "Method": "UpdateSpeculation",
     "RelativePath": "SystemRec/Speculations/{id}",
     "HttpMethod": "PUT",
     "IsController": true,
@@ -848,8 +1108,8 @@
         "IsRequired": true
       },
       {
-        "Name": "speculation",
-        "Type": "SystemRec.Core.Domain.Entities.Speculation",
+        "Name": "dto",
+        "Type": "SystemRec.Api.DTOs.SpeculationDto",
         "IsRequired": true
       }
     ],
@@ -872,8 +1132,60 @@
     "ReturnTypes": []
   },
   {
+    "ContainingType": "SystemRec.Api.Controllers.SpeculationsController",
+    "Method": "GetSpeculationsByCentre",
+    "RelativePath": "SystemRec/Speculations/ByCentre/{centreId}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "centreId",
+        "Type": "System.Guid",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.IEnumerable\u00601[[SystemRec.Api.DTOs.SpeculationDto, SystemRec.Api, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "SystemRec.Api.Controllers.SpeculationsController",
+    "Method": "GetByUtilisateur",
+    "RelativePath": "SystemRec/Speculations/ByUtilisateur/{utilisateurId}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "utilisateurId",
+        "Type": "System.Guid",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.IEnumerable\u00601[[SystemRec.Api.DTOs.SpeculationDto, SystemRec.Api, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
     "ContainingType": "SystemRec.Api.Controllers.TypeReclamationsController",
-    "Method": "GetTypeReclamations",
+    "Method": "GetAll",
     "RelativePath": "SystemRec/TypeReclamations",
     "HttpMethod": "GET",
     "IsController": true,
@@ -893,14 +1205,14 @@
   },
   {
     "ContainingType": "SystemRec.Api.Controllers.TypeReclamationsController",
-    "Method": "PostTypeReclamation",
+    "Method": "Create",
     "RelativePath": "SystemRec/TypeReclamations",
     "HttpMethod": "POST",
     "IsController": true,
     "Order": 0,
     "Parameters": [
       {
-        "Name": "typeReclamation",
+        "Name": "entity",
         "Type": "SystemRec.Core.Domain.Entities.TypeReclamation",
         "IsRequired": true
       }
@@ -919,7 +1231,7 @@
   },
   {
     "ContainingType": "SystemRec.Api.Controllers.TypeReclamationsController",
-    "Method": "GetTypeReclamation",
+    "Method": "Get",
     "RelativePath": "SystemRec/TypeReclamations/{id}",
     "HttpMethod": "GET",
     "IsController": true,
@@ -945,7 +1257,7 @@
   },
   {
     "ContainingType": "SystemRec.Api.Controllers.TypeReclamationsController",
-    "Method": "PutTypeReclamation",
+    "Method": "Update",
     "RelativePath": "SystemRec/TypeReclamations/{id}",
     "HttpMethod": "PUT",
     "IsController": true,
@@ -957,7 +1269,7 @@
         "IsRequired": true
       },
       {
-        "Name": "typeReclamation",
+        "Name": "entity",
         "Type": "SystemRec.Core.Domain.Entities.TypeReclamation",
         "IsRequired": true
       }
@@ -966,7 +1278,7 @@
   },
   {
     "ContainingType": "SystemRec.Api.Controllers.TypeReclamationsController",
-    "Method": "DeleteTypeReclamation",
+    "Method": "Delete",
     "RelativePath": "SystemRec/TypeReclamations/{id}",
     "HttpMethod": "DELETE",
     "IsController": true,
@@ -981,55 +1293,35 @@
     "ReturnTypes": []
   },
   {
-    "ContainingType": "SystemRec.Api.Controllers.UsinesController",
-    "Method": "GetUsines",
-    "RelativePath": "SystemRec/Usines",
+    "ContainingType": "SystemRec.Api.Controllers.UsineController",
+    "Method": "GetAll",
+    "RelativePath": "SystemRec/Usine",
     "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,
     "Parameters": [],
-    "ReturnTypes": [
-      {
-        "Type": "System.Collections.Generic.IEnumerable\u00601[[SystemRec.Core.Domain.Entities.Usine, SystemRec.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
-        "MediaTypes": [
-          "text/plain",
-          "application/json",
-          "text/json"
-        ],
-        "StatusCode": 200
-      }
-    ]
+    "ReturnTypes": []
   },
   {
-    "ContainingType": "SystemRec.Api.Controllers.UsinesController",
-    "Method": "PostUsine",
-    "RelativePath": "SystemRec/Usines",
+    "ContainingType": "SystemRec.Api.Controllers.UsineController",
+    "Method": "Create",
+    "RelativePath": "SystemRec/Usine",
     "HttpMethod": "POST",
     "IsController": true,
     "Order": 0,
     "Parameters": [
       {
-        "Name": "usine",
-        "Type": "SystemRec.Core.Domain.Entities.Usine",
+        "Name": "dto",
+        "Type": "SystemRec.Api.DTOs.UsineDto",
         "IsRequired": true
       }
     ],
-    "ReturnTypes": [
-      {
-        "Type": "SystemRec.Core.Domain.Entities.Usine",
-        "MediaTypes": [
-          "text/plain",
-          "application/json",
-          "text/json"
-        ],
-        "StatusCode": 200
-      }
-    ]
+    "ReturnTypes": []
   },
   {
-    "ContainingType": "SystemRec.Api.Controllers.UsinesController",
-    "Method": "GetUsine",
-    "RelativePath": "SystemRec/Usines/{id}",
+    "ContainingType": "SystemRec.Api.Controllers.UsineController",
+    "Method": "GetById",
+    "RelativePath": "SystemRec/Usine/{id}",
     "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,
@@ -1040,22 +1332,12 @@
         "IsRequired": true
       }
     ],
-    "ReturnTypes": [
-      {
-        "Type": "SystemRec.Core.Domain.Entities.Usine",
-        "MediaTypes": [
-          "text/plain",
-          "application/json",
-          "text/json"
-        ],
-        "StatusCode": 200
-      }
-    ]
+    "ReturnTypes": []
   },
   {
-    "ContainingType": "SystemRec.Api.Controllers.UsinesController",
-    "Method": "PutUsine",
-    "RelativePath": "SystemRec/Usines/{id}",
+    "ContainingType": "SystemRec.Api.Controllers.UsineController",
+    "Method": "Update",
+    "RelativePath": "SystemRec/Usine/{id}",
     "HttpMethod": "PUT",
     "IsController": true,
     "Order": 0,
@@ -1066,17 +1348,17 @@
         "IsRequired": true
       },
       {
-        "Name": "usine",
-        "Type": "SystemRec.Core.Domain.Entities.Usine",
+        "Name": "dto",
+        "Type": "SystemRec.Api.DTOs.UsineDto",
         "IsRequired": true
       }
     ],
     "ReturnTypes": []
   },
   {
-    "ContainingType": "SystemRec.Api.Controllers.UsinesController",
-    "Method": "DeleteUsine",
-    "RelativePath": "SystemRec/Usines/{id}",
+    "ContainingType": "SystemRec.Api.Controllers.UsineController",
+    "Method": "Delete",
+    "RelativePath": "SystemRec/Usine/{id}",
     "HttpMethod": "DELETE",
     "IsController": true,
     "Order": 0,
@@ -1090,55 +1372,51 @@
     "ReturnTypes": []
   },
   {
-    "ContainingType": "SystemRec.Api.Controllers.UtilisateursController",
-    "Method": "GetUtilisateurs",
-    "RelativePath": "SystemRec/Utilisateurs",
+    "ContainingType": "SystemRec.Api.Controllers.UsineController",
+    "Method": "GetByUtilisateur",
+    "RelativePath": "SystemRec/Usine/ByUtilisateur/{utilisateurId}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "utilisateurId",
+        "Type": "System.Guid",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SystemRec.Api.Controllers.UtilisateurController",
+    "Method": "GetAll",
+    "RelativePath": "SystemRec/Utilisateur",
     "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,
     "Parameters": [],
-    "ReturnTypes": [
-      {
-        "Type": "System.Collections.Generic.IEnumerable\u00601[[SystemRec.Core.Domain.Entities.Utilisateur, SystemRec.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
-        "MediaTypes": [
-          "text/plain",
-          "application/json",
-          "text/json"
-        ],
-        "StatusCode": 200
-      }
-    ]
+    "ReturnTypes": []
   },
   {
-    "ContainingType": "SystemRec.Api.Controllers.UtilisateursController",
-    "Method": "PostUtilisateur",
-    "RelativePath": "SystemRec/Utilisateurs",
+    "ContainingType": "SystemRec.Api.Controllers.UtilisateurController",
+    "Method": "Create",
+    "RelativePath": "SystemRec/Utilisateur",
     "HttpMethod": "POST",
     "IsController": true,
     "Order": 0,
     "Parameters": [
       {
-        "Name": "utilisateur",
+        "Name": "user",
         "Type": "SystemRec.Core.Domain.Entities.Utilisateur",
         "IsRequired": true
       }
     ],
-    "ReturnTypes": [
-      {
-        "Type": "SystemRec.Core.Domain.Entities.Utilisateur",
-        "MediaTypes": [
-          "text/plain",
-          "application/json",
-          "text/json"
-        ],
-        "StatusCode": 200
-      }
-    ]
+    "ReturnTypes": []
   },
   {
-    "ContainingType": "SystemRec.Api.Controllers.UtilisateursController",
-    "Method": "GetUtilisateur",
-    "RelativePath": "SystemRec/Utilisateurs/{id}",
+    "ContainingType": "SystemRec.Api.Controllers.UtilisateurController",
+    "Method": "GetById",
+    "RelativePath": "SystemRec/Utilisateur/{id}",
     "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,
@@ -1149,22 +1427,12 @@
         "IsRequired": true
       }
     ],
-    "ReturnTypes": [
-      {
-        "Type": "SystemRec.Core.Domain.Entities.Utilisateur",
-        "MediaTypes": [
-          "text/plain",
-          "application/json",
-          "text/json"
-        ],
-        "StatusCode": 200
-      }
-    ]
+    "ReturnTypes": []
   },
   {
-    "ContainingType": "SystemRec.Api.Controllers.UtilisateursController",
-    "Method": "PutUtilisateur",
-    "RelativePath": "SystemRec/Utilisateurs/{id}",
+    "ContainingType": "SystemRec.Api.Controllers.UtilisateurController",
+    "Method": "Update",
+    "RelativePath": "SystemRec/Utilisateur/{id}",
     "HttpMethod": "PUT",
     "IsController": true,
     "Order": 0,
@@ -1175,7 +1443,7 @@
         "IsRequired": true
       },
       {
-        "Name": "utilisateur",
+        "Name": "updatedUser",
         "Type": "SystemRec.Core.Domain.Entities.Utilisateur",
         "IsRequired": true
       }
@@ -1183,9 +1451,9 @@
     "ReturnTypes": []
   },
   {
-    "ContainingType": "SystemRec.Api.Controllers.UtilisateursController",
-    "Method": "DeleteUtilisateur",
-    "RelativePath": "SystemRec/Utilisateurs/{id}",
+    "ContainingType": "SystemRec.Api.Controllers.UtilisateurController",
+    "Method": "Delete",
+    "RelativePath": "SystemRec/Utilisateur/{id}",
     "HttpMethod": "DELETE",
     "IsController": true,
     "Order": 0,

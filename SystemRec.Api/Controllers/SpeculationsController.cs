@@ -1,7 +1,8 @@
-﻿using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
+﻿using AutoMapper;
+using Microsoft.AspNetCore.Mvc;
+using SystemRec.Api.DTOs;
 using SystemRec.Core.Domain.Entities;
-using SystemRec.Infrastructure.Persistence.Context;
+using SystemRec.Core.Interfaces;
 
 namespace SystemRec.Api.Controllers
 {
@@ -9,72 +10,119 @@ namespace SystemRec.Api.Controllers
     [ApiController]
     public class SpeculationsController : ControllerBase
     {
-        private readonly SystemRecDbContext _context;
+        private readonly IUnitOfWork _unitOfWork;
+        private readonly IMapper _mapper;
 
-        public SpeculationsController(SystemRecDbContext context)
+        public SpeculationsController(IUnitOfWork unitOfWork, IMapper mapper)
         {
-            _context = context;
+            _unitOfWork = unitOfWork;
+            _mapper = mapper;
         }
 
-        // GET: api/speculations
+        //  GET all active Speculations
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<Speculation>>> GetSpeculations()
+        public async Task<ActionResult<IEnumerable<SpeculationDto>>> GetSpeculations()
         {
-            return await _context.Speculations.ToListAsync();
+            var list = await _unitOfWork.Repository<Speculation>()
+                .GetAllAsync(s => s.IsActif);
+
+            return Ok(_mapper.Map<IEnumerable<SpeculationDto>>(list));
         }
 
-        // GET: api/speculations/{id}
+        //  GET by ID
         [HttpGet("{id}")]
-        public async Task<ActionResult<Speculation>> GetSpeculation(Guid id)
+        public async Task<ActionResult<SpeculationDto>> GetSpeculation(Guid id)
         {
-            var speculation = await _context.Speculations.FindAsync(id);
-            return speculation == null ? NotFound() : speculation;
+            var entity = await _unitOfWork.Repository<Speculation>().GetByIdAsync(id);
+            if (entity == null || !entity.IsActif) return NotFound();
+
+            return Ok(_mapper.Map<SpeculationDto>(entity));
         }
 
-        // POST: api/speculations
+        // GET Speculations by Utilisateur
+        [HttpGet("ByUtilisateur/{utilisateurId}")]
+        public async Task<ActionResult<IEnumerable<SpeculationDto>>> GetByUtilisateur(Guid utilisateurId)
+        {
+            var list = await _unitOfWork.Repository<Speculation>()
+                .GetAllAsync(s => s.FKUtilisateur == utilisateurId && s.IsActif);
+
+            return Ok(_mapper.Map<IEnumerable<SpeculationDto>>(list));
+        }
+
+        //  POST
         [HttpPost]
-        public async Task<ActionResult<Speculation>> PostSpeculation(Speculation speculation)
+        public async Task<ActionResult<SpeculationDto>> CreateSpeculation([FromBody] SpeculationDto dto)
         {
-            speculation.Id = Guid.NewGuid(); // Auto-generate ID
-            _context.Speculations.Add(speculation);
-            await _context.SaveChangesAsync();
+            var entity = _mapper.Map<Speculation>(dto);
+            entity.Id = Guid.NewGuid();
 
-            return CreatedAtAction(nameof(GetSpeculation), new { id = speculation.Id }, speculation);
+            await _unitOfWork.Repository<Speculation>().AddAsync(entity);
+            await _unitOfWork.SaveAsync();
+
+            return CreatedAtAction(nameof(GetSpeculation), new { id = entity.Id }, _mapper.Map<SpeculationDto>(entity));
         }
 
-        // PUT: api/speculations/{id}
+        // PUT
         [HttpPut("{id}")]
-        public async Task<IActionResult> PutSpeculation(Guid id, Speculation speculation)
+        public async Task<IActionResult> UpdateSpeculation(Guid id, [FromBody] SpeculationDto dto)
         {
-            if (id != speculation.Id) return BadRequest();
+            if (id != dto.Id) return BadRequest("ID mismatch.");
 
-            _context.Entry(speculation).State = EntityState.Modified;
+            var entity = await _unitOfWork.Repository<Speculation>().GetByIdAsync(id);
+            if (entity == null) return NotFound();
 
-            try
-            {
-                await _context.SaveChangesAsync();
-            }
-            catch (DbUpdateConcurrencyException)
-            {
-                if (!_context.Speculations.Any(s => s.Id == id))
-                    return NotFound();
-                throw;
-            }
+            _mapper.Map(dto, entity);
+            _unitOfWork.Repository<Speculation>().Update(entity);
+
+            await _unitOfWork.SaveAsync();
 
             return NoContent();
         }
 
-        // DELETE: api/speculations/{id}
+        //  DELETE 
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteSpeculation(Guid id)
         {
-            var speculation = await _context.Speculations.FindAsync(id);
-            if (speculation == null) return NotFound();
+            var entity = await _unitOfWork.Repository<Speculation>().GetByIdAsync(id);
+            if (entity == null) return NotFound();
 
-            _context.Speculations.Remove(speculation);
-            await _context.SaveChangesAsync();
+            entity.IsActif = false;
+            _unitOfWork.Repository<Speculation>().Update(entity);
+
+            await _unitOfWork.SaveAsync();
 
             return NoContent();
         }
+
+
+        // Get Speculations by Centre
+        [HttpGet("ByCentre/{centreId}")]
+        public async Task<ActionResult<IEnumerable<SpeculationDto>>> GetSpeculationsByCentre(Guid centreId)
+        {
+            
+            var centreExists = (await _unitOfWork.Repository<Centre>()
+                .GetAllAsync(c => c.Id == centreId && c.IsActif))
+                .Any();
+
+            if (!centreExists)
+                return NotFound($"No active Centre with ID {centreId}");
+
+            
+            var centreSpeculations = await _unitOfWork.Repository<CentreSpeculation>()
+                .GetAllAsync(cs => cs.FKCentre == centreId && cs.IsActif);
+
+            
+            var speculationIds = centreSpeculations.Select(cs => cs.FKSpeculation).Distinct();
+
+            
+            var speculations = await _unitOfWork.Repository<Speculation>()
+                .GetAllAsync(s => speculationIds.Contains(s.Id) && s.IsActif);
+
+            return Ok(_mapper.Map<IEnumerable<SpeculationDto>>(speculations));
+        }
+
+
+
+
     }
 }

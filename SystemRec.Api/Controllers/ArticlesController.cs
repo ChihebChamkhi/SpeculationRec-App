@@ -1,7 +1,8 @@
-﻿using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
+﻿using AutoMapper;
+using Microsoft.AspNetCore.Mvc;
+using SystemRec.Api.DTOs;
 using SystemRec.Core.Domain.Entities;
-using SystemRec.Infrastructure.Persistence.Context;
+using SystemRec.Core.Interfaces;
 
 namespace SystemRec.Api.Controllers
 {
@@ -9,70 +10,86 @@ namespace SystemRec.Api.Controllers
     [ApiController]
     public class ArticlesController : ControllerBase
     {
-        private readonly SystemRecDbContext _context;
+        private readonly IUnitOfWork _unitOfWork;
+        private readonly IMapper _mapper;
 
-        public ArticlesController(SystemRecDbContext context)
+        public ArticlesController(IUnitOfWork unitOfWork, IMapper mapper)
         {
-            _context = context;
+            _unitOfWork = unitOfWork;
+            _mapper = mapper;
         }
 
-        // GET: api/articles
+        //  GET all active Articles
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<Article>>> GetArticles()
+        public async Task<ActionResult<IEnumerable<ArticleDto>>> GetArticles()
         {
-            return await _context.Articles.ToListAsync();
+            var list = await _unitOfWork.Repository<Article>()
+                .GetAllAsync(a => a.IsActif);
+
+            return Ok(_mapper.Map<IEnumerable<ArticleDto>>(list));
         }
 
-        // GET: api/articles/{id}
+        //  GET by ID
         [HttpGet("{id}")]
-        public async Task<ActionResult<Article>> GetArticle(Guid id)
+        public async Task<ActionResult<ArticleDto>> GetArticle(Guid id)
         {
-            var article = await _context.Articles.FindAsync(id);
-            return article == null ? NotFound() : article;
+            var entity = await _unitOfWork.Repository<Article>().GetByIdAsync(id);
+            if (entity == null || !entity.IsActif) return NotFound();
+
+            return Ok(_mapper.Map<ArticleDto>(entity));
         }
 
-        // POST: api/articles
+        //  GET Articles by Speculation
+        [HttpGet("BySpeculation/{speculationId}")]
+        public async Task<ActionResult<IEnumerable<ArticleDto>>> GetBySpeculation(Guid speculationId)
+        {
+            var list = await _unitOfWork.Repository<Article>()
+                .GetAllAsync(a => a.FKSpeculation == speculationId && a.IsActif);
+
+            return Ok(_mapper.Map<IEnumerable<ArticleDto>>(list));
+        }
+
+        //  POST
         [HttpPost]
-        public async Task<ActionResult<Article>> PostArticle(Article article)
+        public async Task<ActionResult<ArticleDto>> CreateArticle([FromBody] ArticleDto dto)
         {
-            article.Id = Guid.NewGuid(); // Auto-generate ID
-            _context.Articles.Add(article);
-            await _context.SaveChangesAsync();
+            var entity = _mapper.Map<Article>(dto);
+            entity.Id = Guid.NewGuid();
 
-            return CreatedAtAction(nameof(GetArticle), new { id = article.Id }, article);
+            await _unitOfWork.Repository<Article>().AddAsync(entity);
+            await _unitOfWork.SaveAsync();
+
+            return CreatedAtAction(nameof(GetArticle), new { id = entity.Id }, _mapper.Map<ArticleDto>(entity));
         }
 
-        // PUT: api/articles/{id}
+        //  PUT
         [HttpPut("{id}")]
-        public async Task<IActionResult> PutArticle(Guid id, Article article)
+        public async Task<IActionResult> UpdateArticle(Guid id, [FromBody] ArticleDto dto)
         {
-            if (id != article.Id) return BadRequest();
+            if (id != dto.Id) return BadRequest("ID mismatch.");
 
-            _context.Entry(article).State = EntityState.Modified;
+            var entity = await _unitOfWork.Repository<Article>().GetByIdAsync(id);
+            if (entity == null) return NotFound();
 
-            try
-            {
-                await _context.SaveChangesAsync();
-            }
-            catch (DbUpdateConcurrencyException)
-            {
-                if (!_context.Articles.Any(a => a.Id == id))
-                    return NotFound();
-                throw;
-            }
+            _mapper.Map(dto, entity);
+            _unitOfWork.Repository<Article>().Update(entity);
+
+            await _unitOfWork.SaveAsync();
 
             return NoContent();
         }
 
-        // DELETE: api/articles/{id}
+        //  DELETE 
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteArticle(Guid id)
         {
-            var article = await _context.Articles.FindAsync(id);
-            if (article == null) return NotFound();
+            var entity = await _unitOfWork.Repository<Article>().GetByIdAsync(id);
+            if (entity == null) return NotFound();
 
-            _context.Articles.Remove(article);
-            await _context.SaveChangesAsync();
+            entity.IsActif = false; // Soft delete
+            _unitOfWork.Repository<Article>().Update(entity);
+
+            await _unitOfWork.SaveAsync();
 
             return NoContent();
         }

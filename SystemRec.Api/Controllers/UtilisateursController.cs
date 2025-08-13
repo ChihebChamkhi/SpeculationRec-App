@@ -1,77 +1,88 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
 using SystemRec.Core.Domain.Entities;
-using SystemRec.Infrastructure.Persistence.Context;
+using SystemRec.Core.Interfaces;
 
 namespace SystemRec.Api.Controllers
 {
     [Route("SystemRec/[controller]")]
     [ApiController]
-    public class UtilisateursController : ControllerBase
+    public class UtilisateurController : ControllerBase
     {
-        private readonly SystemRecDbContext _context;
+        private readonly IUnitOfWork _unitOfWork;
 
-        public UtilisateursController(SystemRecDbContext context)
+        public UtilisateurController(IUnitOfWork unitOfWork)
         {
-            _context = context;
+            _unitOfWork = unitOfWork;
         }
 
-        // GET: api/utilisateurs
+        //  GET: All Utilisateurs (only active)
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<Utilisateur>>> GetUtilisateurs()
+        public async Task<IActionResult> GetAll()
         {
-            return await _context.Utilisateurs.ToListAsync();
+            var users = await _unitOfWork.Repository<Utilisateur>().GetAllAsync(u => u.IsActif);
+            return Ok(users);
         }
 
-        // GET: api/utilisateurs/5
+        //  GET: Utilisateur by ID
         [HttpGet("{id}")]
-        public async Task<ActionResult<Utilisateur>> GetUtilisateur(Guid id)
+        public async Task<IActionResult> GetById(Guid id)
         {
-            var utilisateur = await _context.Utilisateurs.FindAsync(id);
-            return utilisateur == null ? NotFound() : utilisateur;
+            var user = await _unitOfWork.Repository<Utilisateur>().GetByIdAsync(id);
+            if (user == null || !user.IsActif)
+                return NotFound($"Utilisateur with ID {id} not found or inactive.");
+
+            return Ok(user);
         }
 
-        // POST: api/utilisateurs
+        //  POST: Create a new Utilisateur
         [HttpPost]
-        public async Task<ActionResult<Utilisateur>> PostUtilisateur(Utilisateur utilisateur)
+        public async Task<IActionResult> Create([FromBody] Utilisateur user)
         {
-            utilisateur.Id = Guid.NewGuid(); // Auto-generate ID
-            _context.Utilisateurs.Add(utilisateur);
-            await _context.SaveChangesAsync();
+            user.Id = Guid.NewGuid();
+            user.IsActif = true;
 
-            return CreatedAtAction(nameof(GetUtilisateur), new { id = utilisateur.Id }, utilisateur);
+            await _unitOfWork.Repository<Utilisateur>().AddAsync(user);
+            await _unitOfWork.SaveAsync();
+
+            return CreatedAtAction(nameof(GetById), new { id = user.Id }, user);
         }
 
-        // PUT: api/utilisateurs/5
+        //  PUT: Update Utilisateur
         [HttpPut("{id}")]
-        public async Task<IActionResult> PutUtilisateur(Guid id, Utilisateur utilisateur)
+        public async Task<IActionResult> Update(Guid id, [FromBody] Utilisateur updatedUser)
         {
-            if (id != utilisateur.Id) return BadRequest();
-            _context.Entry(utilisateur).State = EntityState.Modified;
+            if (id != updatedUser.Id)
+                return BadRequest("ID mismatch.");
 
-            try
-            {
-                await _context.SaveChangesAsync();
-            }
-            catch (DbUpdateConcurrencyException)
-            {
-                if (!_context.Utilisateurs.Any(u => u.Id == id))
-                    return NotFound();
-                throw;
-            }
+            var existing = await _unitOfWork.Repository<Utilisateur>().GetByIdAsync(id);
+            if (existing == null)
+                return NotFound($"Utilisateur with ID {id} not found.");
+
+        
+            existing.NomPrenom = updatedUser.NomPrenom;
+            existing.Matricule = updatedUser.Matricule;
+            existing.Password = updatedUser.Password;
+            existing.Role = updatedUser.Role;
+            existing.AdresseMessagerie = updatedUser.AdresseMessagerie;
+            existing.IsActif = updatedUser.IsActif;
+
+            _unitOfWork.Repository<Utilisateur>().Update(existing);
+            await _unitOfWork.SaveAsync();
 
             return NoContent();
         }
 
-        // DELETE: api/utilisateurs/5
+        // DELETE 
         [HttpDelete("{id}")]
-        public async Task<IActionResult> DeleteUtilisateur(Guid id)
+        public async Task<IActionResult> Delete(Guid id)
         {
-            var utilisateur = await _context.Utilisateurs.FindAsync(id);
-            if (utilisateur == null) return NotFound();
+            var existing = await _unitOfWork.Repository<Utilisateur>().GetByIdAsync(id);
+            if (existing == null)
+                return NotFound($"Utilisateur with ID {id} not found.");
 
-            _context.Utilisateurs.Remove(utilisateur);
-            await _context.SaveChangesAsync();
+            existing.IsActif = false; 
+            _unitOfWork.Repository<Utilisateur>().Update(existing);
+            await _unitOfWork.SaveAsync();
 
             return NoContent();
         }

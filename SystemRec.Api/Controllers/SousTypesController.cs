@@ -1,7 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
 using SystemRec.Core.Domain.Entities;
-using SystemRec.Infrastructure.Persistence.Context;
+using SystemRec.Core.Interfaces;
 
 namespace SystemRec.Api.Controllers
 {
@@ -9,70 +8,72 @@ namespace SystemRec.Api.Controllers
     [ApiController]
     public class SousTypesController : ControllerBase
     {
-        private readonly SystemRecDbContext _context;
+        private readonly IUnitOfWork _unitOfWork;
 
-        public SousTypesController(SystemRecDbContext context)
+        public SousTypesController(IUnitOfWork unitOfWork)
         {
-            _context = context;
+            _unitOfWork = unitOfWork;
         }
 
-        // GET: api/soustypes
+        // GET all active SousTypes
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<SousType>>> GetSousTypes()
+        public async Task<ActionResult<IEnumerable<SousType>>> GetAll()
         {
-            return await _context.SousTypes.ToListAsync();
+            var list = await _unitOfWork.Repository<SousType>().GetAllAsync(s => s.IsActif);
+            return Ok(list);
         }
 
-        // GET: api/soustypes/{id}
+        //  GET SousType by Id
         [HttpGet("{id}")]
-        public async Task<ActionResult<SousType>> GetSousType(Guid id)
+        public async Task<ActionResult<SousType>> Get(Guid id)
         {
-            var sousType = await _context.SousTypes.FindAsync(id);
-            return sousType == null ? NotFound() : sousType;
+            var entity = await _unitOfWork.Repository<SousType>().GetByIdAsync(id);
+            if (entity == null || !entity.IsActif) return NotFound();
+
+            return Ok(entity);
         }
 
-        // POST: api/soustypes
+        //  POST create new SousType
         [HttpPost]
-        public async Task<ActionResult<SousType>> PostSousType(SousType sousType)
+        public async Task<ActionResult<SousType>> Create([FromBody] SousType entity)
         {
-            sousType.Id = Guid.NewGuid();
-            _context.SousTypes.Add(sousType);
-            await _context.SaveChangesAsync();
+            entity.Id = Guid.NewGuid();
+            entity.IsActif = true;
 
-            return CreatedAtAction(nameof(GetSousType), new { id = sousType.Id }, sousType);
+            await _unitOfWork.Repository<SousType>().AddAsync(entity);
+            await _unitOfWork.SaveAsync();
+
+            return CreatedAtAction(nameof(Get), new { id = entity.Id }, entity);
         }
 
-        // PUT: api/soustypes/{id}
+        //  PUT update SousType
         [HttpPut("{id}")]
-        public async Task<IActionResult> PutSousType(Guid id, SousType sousType)
+        public async Task<IActionResult> Update(Guid id, [FromBody] SousType entity)
         {
-            if (id != sousType.Id) return BadRequest();
+            if (id != entity.Id) return BadRequest("ID mismatch.");
 
-            _context.Entry(sousType).State = EntityState.Modified;
+            var existing = await _unitOfWork.Repository<SousType>().GetByIdAsync(id);
+            if (existing == null) return NotFound();
 
-            try
-            {
-                await _context.SaveChangesAsync();
-            }
-            catch (DbUpdateConcurrencyException)
-            {
-                if (!_context.SousTypes.Any(s => s.Id == id))
-                    return NotFound();
-                throw;
-            }
+            existing.Label = entity.Label;
+            existing.IsActif = entity.IsActif;
+
+            _unitOfWork.Repository<SousType>().Update(existing);
+            await _unitOfWork.SaveAsync();
 
             return NoContent();
         }
 
-        // DELETE: api/soustypes/{id}
+        //  DELETE
         [HttpDelete("{id}")]
-        public async Task<IActionResult> DeleteSousType(Guid id)
+        public async Task<IActionResult> Delete(Guid id)
         {
-            var sousType = await _context.SousTypes.FindAsync(id);
-            if (sousType == null) return NotFound();
+            var entity = await _unitOfWork.Repository<SousType>().GetByIdAsync(id);
+            if (entity == null) return NotFound();
 
-            _context.SousTypes.Remove(sousType);
-            await _context.SaveChangesAsync();
+            entity.IsActif = false;
+            _unitOfWork.Repository<SousType>().Update(entity);
+            await _unitOfWork.SaveAsync();
 
             return NoContent();
         }

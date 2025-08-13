@@ -1,7 +1,8 @@
-﻿using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
+﻿using AutoMapper;
+using Microsoft.AspNetCore.Mvc;
+using SystemRec.Api.DTOs;
 using SystemRec.Core.Domain.Entities;
-using SystemRec.Infrastructure.Persistence.Context;
+using SystemRec.Core.Interfaces;
 
 namespace SystemRec.Api.Controllers
 {
@@ -9,70 +10,94 @@ namespace SystemRec.Api.Controllers
     [ApiController]
     public class RecSousTypesController : ControllerBase
     {
-        private readonly SystemRecDbContext _context;
+        private readonly IUnitOfWork _unitOfWork;
+        private readonly IMapper _mapper;
 
-        public RecSousTypesController(SystemRecDbContext context)
+        public RecSousTypesController(IUnitOfWork unitOfWork, IMapper mapper)
         {
-            _context = context;
+            _unitOfWork = unitOfWork;
+            _mapper = mapper;
         }
 
-        // GET: api/recsoustypes
+        // GET all active
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<RecSousType>>> GetRecSousTypes()
+        public async Task<ActionResult<IEnumerable<RecSousTypeDto>>> GetAll()
         {
-            return await _context.RecSousTypes.ToListAsync();
+            var list = await _unitOfWork.Repository<RecSousType>()
+                .GetAllAsync(r => r.IsActif);
+
+            return Ok(_mapper.Map<IEnumerable<RecSousTypeDto>>(list));
         }
 
-        // GET: api/recsoustypes/{id}
+        // GET by Id
         [HttpGet("{id}")]
-        public async Task<ActionResult<RecSousType>> GetRecSousType(Guid id)
+        public async Task<ActionResult<RecSousTypeDto>> Get(Guid id)
         {
-            var recSousType = await _context.RecSousTypes.FindAsync(id);
-            return recSousType == null ? NotFound() : recSousType;
+            var entity = await _unitOfWork.Repository<RecSousType>().GetByIdAsync(id);
+            if (entity == null || !entity.IsActif) return NotFound();
+
+            return Ok(_mapper.Map<RecSousTypeDto>(entity));
         }
 
-        // POST: api/recsoustypes
+        // GET by SousType
+        [HttpGet("BySousType/{sousTypeId}")]
+        public async Task<ActionResult<IEnumerable<RecSousTypeDto>>> GetBySousType(Guid sousTypeId)
+        {
+            var list = await _unitOfWork.Repository<RecSousType>()
+                .GetAllAsync(r => r.FKSousType == sousTypeId && r.IsActif);
+
+            return Ok(_mapper.Map<IEnumerable<RecSousTypeDto>>(list));
+        }
+
+        // GET by TypeReclamation
+        [HttpGet("ByTypeReclamation/{typeReclamationId}")]
+        public async Task<ActionResult<IEnumerable<RecSousTypeDto>>> GetByTypeReclamation(Guid typeReclamationId)
+        {
+            var list = await _unitOfWork.Repository<RecSousType>()
+                .GetAllAsync(r => r.FKTypeReclamation == typeReclamationId && r.IsActif);
+
+            return Ok(_mapper.Map<IEnumerable<RecSousTypeDto>>(list));
+        }
+
+        // POST
         [HttpPost]
-        public async Task<ActionResult<RecSousType>> PostRecSousType(RecSousType recSousType)
+        public async Task<ActionResult<RecSousTypeDto>> Create([FromBody] RecSousTypeDto dto)
         {
-            recSousType.Id = Guid.NewGuid();
-            _context.RecSousTypes.Add(recSousType);
-            await _context.SaveChangesAsync();
+            var entity = _mapper.Map<RecSousType>(dto);
+            entity.Id = Guid.NewGuid();
 
-            return CreatedAtAction(nameof(GetRecSousType), new { id = recSousType.Id }, recSousType);
+            await _unitOfWork.Repository<RecSousType>().AddAsync(entity);
+            await _unitOfWork.SaveAsync();
+
+            return CreatedAtAction(nameof(Get), new { id = entity.Id }, _mapper.Map<RecSousTypeDto>(entity));
         }
 
-        // PUT: api/recsoustypes/{id}
+        // PUT
         [HttpPut("{id}")]
-        public async Task<IActionResult> PutRecSousType(Guid id, RecSousType recSousType)
+        public async Task<IActionResult> Update(Guid id, [FromBody] RecSousTypeDto dto)
         {
-            if (id != recSousType.Id) return BadRequest();
+            if (id != dto.Id) return BadRequest("ID mismatch.");
 
-            _context.Entry(recSousType).State = EntityState.Modified;
+            var entity = await _unitOfWork.Repository<RecSousType>().GetByIdAsync(id);
+            if (entity == null) return NotFound();
 
-            try
-            {
-                await _context.SaveChangesAsync();
-            }
-            catch (DbUpdateConcurrencyException)
-            {
-                if (!_context.RecSousTypes.Any(r => r.Id == id))
-                    return NotFound();
-                throw;
-            }
+            _mapper.Map(dto, entity);
+            _unitOfWork.Repository<RecSousType>().Update(entity);
+            await _unitOfWork.SaveAsync();
 
             return NoContent();
         }
 
-        // DELETE: api/recsoustypes/{id}
+        // DELETE (soft)
         [HttpDelete("{id}")]
-        public async Task<IActionResult> DeleteRecSousType(Guid id)
+        public async Task<IActionResult> Delete(Guid id)
         {
-            var recSousType = await _context.RecSousTypes.FindAsync(id);
-            if (recSousType == null) return NotFound();
+            var entity = await _unitOfWork.Repository<RecSousType>().GetByIdAsync(id);
+            if (entity == null) return NotFound();
 
-            _context.RecSousTypes.Remove(recSousType);
-            await _context.SaveChangesAsync();
+            entity.IsActif = false;
+            _unitOfWork.Repository<RecSousType>().Update(entity);
+            await _unitOfWork.SaveAsync();
 
             return NoContent();
         }

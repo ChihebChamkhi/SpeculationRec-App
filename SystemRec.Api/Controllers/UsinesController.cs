@@ -1,78 +1,101 @@
-﻿using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
+﻿using AutoMapper;
+using Microsoft.AspNetCore.Mvc;
+using SystemRec.Api.DTOs;
 using SystemRec.Core.Domain.Entities;
-using SystemRec.Infrastructure.Persistence.Context;
+using SystemRec.Core.Interfaces;
 
 namespace SystemRec.Api.Controllers
 {
     [Route("SystemRec/[controller]")]
     [ApiController]
-    public class UsinesController : ControllerBase
+    public class UsineController : ControllerBase
     {
-        private readonly SystemRecDbContext _context;
+        private readonly IUnitOfWork _unitOfWork;
+        private readonly IMapper _mapper;
 
-        public UsinesController(SystemRecDbContext context)
+        public UsineController(IUnitOfWork unitOfWork, IMapper mapper)
         {
-            _context = context;
+            _unitOfWork = unitOfWork;
+            _mapper = mapper;
         }
 
-        // GET: api/usines
+        //  GET: All Usines (active only)
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<Usine>>> GetUsines()
+        public async Task<IActionResult> GetAll()
         {
-            return await _context.Usines.ToListAsync();
+            var usines = await _unitOfWork.Repository<Usine>().GetAllAsync(u => u.IsActif);
+            var dtoList = _mapper.Map<IEnumerable<UsineDto>>(usines);
+            return Ok(dtoList);
         }
 
-        // GET: api/usines/{id}
+        // GET: Usine by ID
         [HttpGet("{id}")]
-        public async Task<ActionResult<Usine>> GetUsine(Guid id)
+        public async Task<IActionResult> GetById(Guid id)
         {
-            var usine = await _context.Usines.FindAsync(id);
-            return usine == null ? NotFound() : usine;
+            var usine = await _unitOfWork.Repository<Usine>().GetByIdAsync(id);
+            if (usine == null || !usine.IsActif)
+                return NotFound($"Usine with ID {id} not found or inactive.");
+
+            return Ok(_mapper.Map<UsineDto>(usine));
         }
 
-        // POST: api/usines
+        //  GET: Usines by Utilisateur
+        [HttpGet("ByUtilisateur/{utilisateurId}")]
+        public async Task<IActionResult> GetByUtilisateur(Guid utilisateurId)
+        {
+            var usines = await _unitOfWork.Repository<Usine>().GetAllAsync(u => u.FKUtilisateur == utilisateurId && u.IsActif);
+            var dtoList = _mapper.Map<IEnumerable<UsineDto>>(usines);
+
+            return Ok(dtoList);
+        }
+
+        //  POST: Create new Usine
         [HttpPost]
-        public async Task<ActionResult<Usine>> PostUsine(Usine usine)
+        public async Task<IActionResult> Create([FromBody] UsineDto dto)
         {
-            usine.Id = Guid.NewGuid(); // Auto-generate ID
-            _context.Usines.Add(usine);
-            await _context.SaveChangesAsync();
+            var usine = _mapper.Map<Usine>(dto);
+            usine.Id = Guid.NewGuid();
+            usine.IsActif = true;
 
-            return CreatedAtAction(nameof(GetUsine), new { id = usine.Id }, usine);
+            await _unitOfWork.Repository<Usine>().AddAsync(usine);
+            await _unitOfWork.SaveAsync();
+
+            return CreatedAtAction(nameof(GetById), new { id = usine.Id }, _mapper.Map<UsineDto>(usine));
         }
 
-        // PUT: api/usines/{id}
+        //  PUT: Update Usine
         [HttpPut("{id}")]
-        public async Task<IActionResult> PutUsine(Guid id, Usine usine)
+        public async Task<IActionResult> Update(Guid id, [FromBody] UsineDto dto)
         {
-            if (id != usine.Id) return BadRequest();
+            if (id != dto.Id)
+                return BadRequest("ID mismatch.");
 
-            _context.Entry(usine).State = EntityState.Modified;
+            var existing = await _unitOfWork.Repository<Usine>().GetByIdAsync(id);
+            if (existing == null)
+                return NotFound($"Usine with ID {id} not found.");
 
-            try
-            {
-                await _context.SaveChangesAsync();
-            }
-            catch (DbUpdateConcurrencyException)
-            {
-                if (!_context.Usines.Any(u => u.Id == id))
-                    return NotFound();
-                throw;
-            }
+            //  Update fields
+            existing.NomUsine = dto.NomUsine;
+            existing.FKUtilisateur = dto.FKUtilisateur;
+            existing.IsActif = dto.IsActif;
+
+            _unitOfWork.Repository<Usine>().Update(existing);
+            await _unitOfWork.SaveAsync();
 
             return NoContent();
         }
 
-        // DELETE: api/usines/{id}
+        //  DELETE 
         [HttpDelete("{id}")]
-        public async Task<IActionResult> DeleteUsine(Guid id)
+        public async Task<IActionResult> Delete(Guid id)
         {
-            var usine = await _context.Usines.FindAsync(id);
-            if (usine == null) return NotFound();
+            var usine = await _unitOfWork.Repository<Usine>().GetByIdAsync(id);
+            if (usine == null)
+                return NotFound($"Usine with ID {id} not found.");
 
-            _context.Usines.Remove(usine);
-            await _context.SaveChangesAsync();
+            usine.IsActif = false;
+            _unitOfWork.Repository<Usine>().Update(usine);
+            await _unitOfWork.SaveAsync();
 
             return NoContent();
         }

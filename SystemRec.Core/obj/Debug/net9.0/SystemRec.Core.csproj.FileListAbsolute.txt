@@ -10,3 +10,4 @@ C:\Users\Chiheb\Desktop\SystemRec\SystemRec.Core\obj\Debug\net9.0\SystemRec.Core
 C:\Users\Chiheb\Desktop\SystemRec\SystemRec.Core\obj\Debug\net9.0\refint\SystemRec.Core.dll
 C:\Users\Chiheb\Desktop\SystemRec\SystemRec.Core\obj\Debug\net9.0\SystemRec.Core.pdb
 C:\Users\Chiheb\Desktop\SystemRec\SystemRec.Core\obj\Debug\net9.0\ref\SystemRec.Core.dll
+C:\Users\Chiheb\Desktop\SystemRec\SystemRec.Core\obj\Debug\net9.0\SystemRec.Core.sourcelink.json

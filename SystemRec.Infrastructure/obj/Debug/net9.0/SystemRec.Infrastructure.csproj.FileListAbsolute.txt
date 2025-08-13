@@ -15,3 +15,4 @@ C:\Users\Chiheb\Desktop\SystemRec\SystemRec.Infrastructure\obj\Debug\net9.0\refi
 C:\Users\Chiheb\Desktop\SystemRec\SystemRec.Infrastructure\obj\Debug\net9.0\SystemRec.Infrastructure.pdb
 C:\Users\Chiheb\Desktop\SystemRec\SystemRec.Infrastructure\obj\Debug\net9.0\SystemRec.Infrastructure.genruntimeconfig.cache
 C:\Users\Chiheb\Desktop\SystemRec\SystemRec.Infrastructure\obj\Debug\net9.0\ref\SystemRec.Infrastructure.dll
+C:\Users\Chiheb\Desktop\SystemRec\SystemRec.Infrastructure\obj\Debug\net9.0\SystemRec.Infrastructure.sourcelink.json

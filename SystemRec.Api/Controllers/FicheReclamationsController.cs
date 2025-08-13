@@ -1,7 +1,8 @@
-﻿using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
+﻿using AutoMapper;
+using Microsoft.AspNetCore.Mvc;
+using SystemRec.Api.DTOs;
 using SystemRec.Core.Domain.Entities;
-using SystemRec.Infrastructure.Persistence.Context;
+using SystemRec.Core.Interfaces;
 
 namespace SystemRec.Api.Controllers
 {
@@ -9,70 +10,104 @@ namespace SystemRec.Api.Controllers
     [ApiController]
     public class FicheReclamationsController : ControllerBase
     {
-        private readonly SystemRecDbContext _context;
+        private readonly IUnitOfWork _unitOfWork;
+        private readonly IMapper _mapper;
 
-        public FicheReclamationsController(SystemRecDbContext context)
+        public FicheReclamationsController(IUnitOfWork unitOfWork, IMapper mapper)
         {
-            _context = context;
+            _unitOfWork = unitOfWork;
+            _mapper = mapper;
         }
 
-        // GET: api/ficheReclamations
+        // GET all active FicheReclamations
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<FicheReclamation>>> GetFicheReclamations()
+        public async Task<ActionResult<IEnumerable<FicheReclamationDto>>> GetAll()
         {
-            return await _context.FicheReclamations.ToListAsync();
+            var list = await _unitOfWork.Repository<FicheReclamation>()
+                .GetAllAsync(f => f.IsActif);
+
+            return Ok(_mapper.Map<IEnumerable<FicheReclamationDto>>(list));
         }
 
-        // GET: api/ficheReclamations/{id}
+        // GET by Id
         [HttpGet("{id}")]
-        public async Task<ActionResult<FicheReclamation>> GetFicheReclamation(Guid id)
+        public async Task<ActionResult<FicheReclamationDto>> Get(Guid id)
         {
-            var fiche = await _context.FicheReclamations.FindAsync(id);
-            return fiche == null ? NotFound() : fiche;
+            var entity = await _unitOfWork.Repository<FicheReclamation>().GetByIdAsync(id);
+            if (entity == null || !entity.IsActif) return NotFound();
+
+            return Ok(_mapper.Map<FicheReclamationDto>(entity));
         }
 
-        // POST: api/ficheReclamations
+        // GET by CentreSpeculation
+        [HttpGet("ByCentreSpeculation/{centreSpeculationId}")]
+        public async Task<ActionResult<IEnumerable<FicheReclamationDto>>> GetByCentreSpeculation(Guid centreSpeculationId)
+        {
+            var list = await _unitOfWork.Repository<FicheReclamation>()
+                .GetAllAsync(f => f.FKCentreSpeculation == centreSpeculationId && f.IsActif);
+
+            return Ok(_mapper.Map<IEnumerable<FicheReclamationDto>>(list));
+        }
+
+        // GET by RecSousType
+        [HttpGet("ByRecSousType/{recSousTypeId}")]
+        public async Task<ActionResult<IEnumerable<FicheReclamationDto>>> GetByRecSousType(Guid recSousTypeId)
+        {
+            var list = await _unitOfWork.Repository<FicheReclamation>()
+                .GetAllAsync(f => f.FKRec_soustype == recSousTypeId && f.IsActif);
+
+            return Ok(_mapper.Map<IEnumerable<FicheReclamationDto>>(list));
+        }
+
+        // GET by Usine
+        [HttpGet("ByUsine/{usineId}")]
+        public async Task<ActionResult<IEnumerable<FicheReclamationDto>>> GetByUsine(Guid usineId)
+        {
+            var list = await _unitOfWork.Repository<FicheReclamation>()
+                .GetAllAsync(f => f.FKUsine == usineId && f.IsActif);
+
+            return Ok(_mapper.Map<IEnumerable<FicheReclamationDto>>(list));
+        }
+
+        // POST
         [HttpPost]
-        public async Task<ActionResult<FicheReclamation>> PostFicheReclamation(FicheReclamation ficheReclamation)
+        public async Task<ActionResult<FicheReclamationDto>> Create([FromBody] FicheReclamationDto dto)
         {
-            ficheReclamation.Id = Guid.NewGuid();
-            _context.FicheReclamations.Add(ficheReclamation);
-            await _context.SaveChangesAsync();
+            var entity = _mapper.Map<FicheReclamation>(dto);
+            entity.Id = Guid.NewGuid();
 
-            return CreatedAtAction(nameof(GetFicheReclamation), new { id = ficheReclamation.Id }, ficheReclamation);
+            await _unitOfWork.Repository<FicheReclamation>().AddAsync(entity);
+            await _unitOfWork.SaveAsync();
+
+            return CreatedAtAction(nameof(Get), new { id = entity.Id }, _mapper.Map<FicheReclamationDto>(entity));
         }
 
-        // PUT: api/ficheReclamations/{id}
+        // PUT
         [HttpPut("{id}")]
-        public async Task<IActionResult> PutFicheReclamation(Guid id, FicheReclamation ficheReclamation)
+        public async Task<IActionResult> Update(Guid id, [FromBody] FicheReclamationDto dto)
         {
-            if (id != ficheReclamation.Id) return BadRequest();
+            if (id != dto.Id) return BadRequest("ID mismatch.");
 
-            _context.Entry(ficheReclamation).State = EntityState.Modified;
+            var entity = await _unitOfWork.Repository<FicheReclamation>().GetByIdAsync(id);
+            if (entity == null) return NotFound();
 
-            try
-            {
-                await _context.SaveChangesAsync();
-            }
-            catch (DbUpdateConcurrencyException)
-            {
-                if (!_context.FicheReclamations.Any(f => f.Id == id))
-                    return NotFound();
-                throw;
-            }
+            _mapper.Map(dto, entity);
+            _unitOfWork.Repository<FicheReclamation>().Update(entity);
+            await _unitOfWork.SaveAsync();
 
             return NoContent();
         }
 
-        // DELETE: api/ficheReclamations/{id}
+        // DELETE (soft)
         [HttpDelete("{id}")]
-        public async Task<IActionResult> DeleteFicheReclamation(Guid id)
+        public async Task<IActionResult> Delete(Guid id)
         {
-            var fiche = await _context.FicheReclamations.FindAsync(id);
-            if (fiche == null) return NotFound();
+            var entity = await _unitOfWork.Repository<FicheReclamation>().GetByIdAsync(id);
+            if (entity == null) return NotFound();
 
-            _context.FicheReclamations.Remove(fiche);
-            await _context.SaveChangesAsync();
+            entity.IsActif = false;
+            _unitOfWork.Repository<FicheReclamation>().Update(entity);
+            await _unitOfWork.SaveAsync();
 
             return NoContent();
         }

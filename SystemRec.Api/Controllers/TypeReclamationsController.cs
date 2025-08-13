@@ -1,7 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
 using SystemRec.Core.Domain.Entities;
-using SystemRec.Infrastructure.Persistence.Context;
+using SystemRec.Core.Interfaces;
 
 namespace SystemRec.Api.Controllers
 {
@@ -9,70 +8,73 @@ namespace SystemRec.Api.Controllers
     [ApiController]
     public class TypeReclamationsController : ControllerBase
     {
-        private readonly SystemRecDbContext _context;
+        private readonly IUnitOfWork _unitOfWork;
 
-        public TypeReclamationsController(SystemRecDbContext context)
+        public TypeReclamationsController(IUnitOfWork unitOfWork)
         {
-            _context = context;
+            _unitOfWork = unitOfWork;
         }
 
-        // GET: api/typereclamations
+        // GET all active
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<TypeReclamation>>> GetTypeReclamations()
+        public async Task<ActionResult<IEnumerable<TypeReclamation>>> GetAll()
         {
-            return await _context.TypeReclamations.ToListAsync();
+            var list = await _unitOfWork.Repository<TypeReclamation>()
+                .GetAllAsync(t => t.IsActif);
+            return Ok(list);
         }
 
-        // GET: api/typereclamations/{id}
+        // GET by Id
         [HttpGet("{id}")]
-        public async Task<ActionResult<TypeReclamation>> GetTypeReclamation(Guid id)
+        public async Task<ActionResult<TypeReclamation>> Get(Guid id)
         {
-            var typeReclamation = await _context.TypeReclamations.FindAsync(id);
-            return typeReclamation == null ? NotFound() : typeReclamation;
+            var entity = await _unitOfWork.Repository<TypeReclamation>().GetByIdAsync(id);
+            if (entity == null || !entity.IsActif) return NotFound();
+
+            return Ok(entity);
         }
 
-        // POST: api/typereclamations
+        // POST
         [HttpPost]
-        public async Task<ActionResult<TypeReclamation>> PostTypeReclamation(TypeReclamation typeReclamation)
+        public async Task<ActionResult<TypeReclamation>> Create([FromBody] TypeReclamation entity)
         {
-            typeReclamation.Id = Guid.NewGuid();
-            _context.TypeReclamations.Add(typeReclamation);
-            await _context.SaveChangesAsync();
+            entity.Id = Guid.NewGuid();
+            entity.IsActif = true;
 
-            return CreatedAtAction(nameof(GetTypeReclamation), new { id = typeReclamation.Id }, typeReclamation);
+            await _unitOfWork.Repository<TypeReclamation>().AddAsync(entity);
+            await _unitOfWork.SaveAsync();
+
+            return CreatedAtAction(nameof(Get), new { id = entity.Id }, entity);
         }
 
-        // PUT: api/typereclamations/{id}
+        // PUT
         [HttpPut("{id}")]
-        public async Task<IActionResult> PutTypeReclamation(Guid id, TypeReclamation typeReclamation)
+        public async Task<IActionResult> Update(Guid id, [FromBody] TypeReclamation entity)
         {
-            if (id != typeReclamation.Id) return BadRequest();
+            if (id != entity.Id) return BadRequest("ID mismatch.");
 
-            _context.Entry(typeReclamation).State = EntityState.Modified;
+            var existing = await _unitOfWork.Repository<TypeReclamation>().GetByIdAsync(id);
+            if (existing == null) return NotFound();
 
-            try
-            {
-                await _context.SaveChangesAsync();
-            }
-            catch (DbUpdateConcurrencyException)
-            {
-                if (!_context.TypeReclamations.Any(t => t.Id == id))
-                    return NotFound();
-                throw;
-            }
+            existing.Label = entity.Label;
+            existing.IsActif = entity.IsActif;
+
+            _unitOfWork.Repository<TypeReclamation>().Update(existing);
+            await _unitOfWork.SaveAsync();
 
             return NoContent();
         }
 
-        // DELETE: api/typereclamations/{id}
+        // DELETE (Soft Delete)
         [HttpDelete("{id}")]
-        public async Task<IActionResult> DeleteTypeReclamation(Guid id)
+        public async Task<IActionResult> Delete(Guid id)
         {
-            var typeReclamation = await _context.TypeReclamations.FindAsync(id);
-            if (typeReclamation == null) return NotFound();
+            var entity = await _unitOfWork.Repository<TypeReclamation>().GetByIdAsync(id);
+            if (entity == null) return NotFound();
 
-            _context.TypeReclamations.Remove(typeReclamation);
-            await _context.SaveChangesAsync();
+            entity.IsActif = false;
+            _unitOfWork.Repository<TypeReclamation>().Update(entity);
+            await _unitOfWork.SaveAsync();
 
             return NoContent();
         }

@@ -18,7 +18,7 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/Article"
+                    "$ref": "#/components/schemas/ArticleDto"
                   }
                 }
               },
@@ -26,7 +26,7 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/Article"
+                    "$ref": "#/components/schemas/ArticleDto"
                   }
                 }
               },
@@ -34,7 +34,7 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/Article"
+                    "$ref": "#/components/schemas/ArticleDto"
                   }
                 }
               }
@@ -50,17 +50,17 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/Article"
+                "$ref": "#/components/schemas/ArticleDto"
               }
             },
             "text/json": {
               "schema": {
-                "$ref": "#/components/schemas/Article"
+                "$ref": "#/components/schemas/ArticleDto"
               }
             },
             "application/*+json": {
               "schema": {
-                "$ref": "#/components/schemas/Article"
+                "$ref": "#/components/schemas/ArticleDto"
               }
             }
           }
@@ -71,17 +71,17 @@
             "content": {
               "text/plain": {
                 "schema": {
-                  "$ref": "#/components/schemas/Article"
+                  "$ref": "#/components/schemas/ArticleDto"
                 }
               },
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Article"
+                  "$ref": "#/components/schemas/ArticleDto"
                 }
               },
               "text/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Article"
+                  "$ref": "#/components/schemas/ArticleDto"
                 }
               }
             }
@@ -111,17 +111,17 @@
             "content": {
               "text/plain": {
                 "schema": {
-                  "$ref": "#/components/schemas/Article"
+                  "$ref": "#/components/schemas/ArticleDto"
                 }
               },
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Article"
+                  "$ref": "#/components/schemas/ArticleDto"
                 }
               },
               "text/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Article"
+                  "$ref": "#/components/schemas/ArticleDto"
                 }
               }
             }
@@ -147,17 +147,17 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/Article"
+                "$ref": "#/components/schemas/ArticleDto"
               }
             },
             "text/json": {
               "schema": {
-                "$ref": "#/components/schemas/Article"
+                "$ref": "#/components/schemas/ArticleDto"
               }
             },
             "application/*+json": {
               "schema": {
-                "$ref": "#/components/schemas/Article"
+                "$ref": "#/components/schemas/ArticleDto"
               }
             }
           }
@@ -186,6 +186,55 @@
         "responses": {
           "200": {
             "description": "OK"
+          }
+        }
+      }
+    },
+    "/SystemRec/Articles/BySpeculation/{speculationId}": {
+      "get": {
+        "tags": [
+          "Articles"
+        ],
+        "parameters": [
+          {
+            "name": "speculationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ArticleDto"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ArticleDto"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ArticleDto"
+                  }
+                }
+              }
+            }
           }
         }
       }
@@ -388,7 +437,7 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/CentreSpeculation"
+                    "$ref": "#/components/schemas/CentreSpeculationDto"
                   }
                 }
               },
@@ -396,7 +445,7 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/CentreSpeculation"
+                    "$ref": "#/components/schemas/CentreSpeculationDto"
                   }
                 }
               },
@@ -404,7 +453,7 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/CentreSpeculation"
+                    "$ref": "#/components/schemas/CentreSpeculationDto"
                   }
                 }
               }
@@ -420,17 +469,17 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/CentreSpeculation"
+                "$ref": "#/components/schemas/CentreSpeculationDto"
               }
             },
             "text/json": {
               "schema": {
-                "$ref": "#/components/schemas/CentreSpeculation"
+                "$ref": "#/components/schemas/CentreSpeculationDto"
               }
             },
             "application/*+json": {
               "schema": {
-                "$ref": "#/components/schemas/CentreSpeculation"
+                "$ref": "#/components/schemas/CentreSpeculationDto"
               }
             }
           }
@@ -441,17 +490,17 @@
             "content": {
               "text/plain": {
                 "schema": {
-                  "$ref": "#/components/schemas/CentreSpeculation"
+                  "$ref": "#/components/schemas/CentreSpeculationDto"
                 }
               },
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/CentreSpeculation"
+                  "$ref": "#/components/schemas/CentreSpeculationDto"
                 }
               },
               "text/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/CentreSpeculation"
+                  "$ref": "#/components/schemas/CentreSpeculationDto"
                 }
               }
             }
@@ -481,17 +530,17 @@
             "content": {
               "text/plain": {
                 "schema": {
-                  "$ref": "#/components/schemas/CentreSpeculation"
+                  "$ref": "#/components/schemas/CentreSpeculationDto"
                 }
               },
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/CentreSpeculation"
+                  "$ref": "#/components/schemas/CentreSpeculationDto"
                 }
               },
               "text/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/CentreSpeculation"
+                  "$ref": "#/components/schemas/CentreSpeculationDto"
                 }
               }
             }
@@ -517,17 +566,17 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/CentreSpeculation"
+                "$ref": "#/components/schemas/CentreSpeculationDto"
               }
             },
             "text/json": {
               "schema": {
-                "$ref": "#/components/schemas/CentreSpeculation"
+                "$ref": "#/components/schemas/CentreSpeculationDto"
               }
             },
             "application/*+json": {
               "schema": {
-                "$ref": "#/components/schemas/CentreSpeculation"
+                "$ref": "#/components/schemas/CentreSpeculationDto"
               }
             }
           }
@@ -560,6 +609,104 @@
         }
       }
     },
+    "/SystemRec/CentreSpeculations/ByCentre/{centreId}": {
+      "get": {
+        "tags": [
+          "CentreSpeculations"
+        ],
+        "parameters": [
+          {
+            "name": "centreId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CentreSpeculationDto"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CentreSpeculationDto"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CentreSpeculationDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/SystemRec/CentreSpeculations/BySpeculation/{speculationId}": {
+      "get": {
+        "tags": [
+          "CentreSpeculations"
+        ],
+        "parameters": [
+          {
+            "name": "speculationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CentreSpeculationDto"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CentreSpeculationDto"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CentreSpeculationDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/SystemRec/FicheReclamations": {
       "get": {
         "tags": [
@@ -573,7 +720,7 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/FicheReclamation"
+                    "$ref": "#/components/schemas/FicheReclamationDto"
                   }
                 }
               },
@@ -581,7 +728,7 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/FicheReclamation"
+                    "$ref": "#/components/schemas/FicheReclamationDto"
                   }
                 }
               },
@@ -589,7 +736,7 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/FicheReclamation"
+                    "$ref": "#/components/schemas/FicheReclamationDto"
                   }
                 }
               }
@@ -605,17 +752,17 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/FicheReclamation"
+                "$ref": "#/components/schemas/FicheReclamationDto"
               }
             },
             "text/json": {
               "schema": {
-                "$ref": "#/components/schemas/FicheReclamation"
+                "$ref": "#/components/schemas/FicheReclamationDto"
               }
             },
             "application/*+json": {
               "schema": {
-                "$ref": "#/components/schemas/FicheReclamation"
+                "$ref": "#/components/schemas/FicheReclamationDto"
               }
             }
           }
@@ -626,17 +773,17 @@
             "content": {
               "text/plain": {
                 "schema": {
-                  "$ref": "#/components/schemas/FicheReclamation"
+                  "$ref": "#/components/schemas/FicheReclamationDto"
                 }
               },
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/FicheReclamation"
+                  "$ref": "#/components/schemas/FicheReclamationDto"
                 }
               },
               "text/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/FicheReclamation"
+                  "$ref": "#/components/schemas/FicheReclamationDto"
                 }
               }
             }
@@ -666,17 +813,17 @@
             "content": {
               "text/plain": {
                 "schema": {
-                  "$ref": "#/components/schemas/FicheReclamation"
+                  "$ref": "#/components/schemas/FicheReclamationDto"
                 }
               },
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/FicheReclamation"
+                  "$ref": "#/components/schemas/FicheReclamationDto"
                 }
               },
               "text/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/FicheReclamation"
+                  "$ref": "#/components/schemas/FicheReclamationDto"
                 }
               }
             }
@@ -702,17 +849,17 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/FicheReclamation"
+                "$ref": "#/components/schemas/FicheReclamationDto"
               }
             },
             "text/json": {
               "schema": {
-                "$ref": "#/components/schemas/FicheReclamation"
+                "$ref": "#/components/schemas/FicheReclamationDto"
               }
             },
             "application/*+json": {
               "schema": {
-                "$ref": "#/components/schemas/FicheReclamation"
+                "$ref": "#/components/schemas/FicheReclamationDto"
               }
             }
           }
@@ -745,6 +892,153 @@
         }
       }
     },
+    "/SystemRec/FicheReclamations/ByCentreSpeculation/{centreSpeculationId}": {
+      "get": {
+        "tags": [
+          "FicheReclamations"
+        ],
+        "parameters": [
+          {
+            "name": "centreSpeculationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/FicheReclamationDto"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/FicheReclamationDto"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/FicheReclamationDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/SystemRec/FicheReclamations/ByRecSousType/{recSousTypeId}": {
+      "get": {
+        "tags": [
+          "FicheReclamations"
+        ],
+        "parameters": [
+          {
+            "name": "recSousTypeId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/FicheReclamationDto"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/FicheReclamationDto"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/FicheReclamationDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/SystemRec/FicheReclamations/ByUsine/{usineId}": {
+      "get": {
+        "tags": [
+          "FicheReclamations"
+        ],
+        "parameters": [
+          {
+            "name": "usineId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/FicheReclamationDto"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/FicheReclamationDto"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/FicheReclamationDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/SystemRec/Messageries": {
       "get": {
         "tags": [
@@ -758,7 +1052,7 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/Messagerie"
+                    "$ref": "#/components/schemas/MessagerieDto"
                   }
                 }
               },
@@ -766,7 +1060,7 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/Messagerie"
+                    "$ref": "#/components/schemas/MessagerieDto"
                   }
                 }
               },
@@ -774,7 +1068,7 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/Messagerie"
+                    "$ref": "#/components/schemas/MessagerieDto"
                   }
                 }
               }
@@ -790,17 +1084,17 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/Messagerie"
+                "$ref": "#/components/schemas/MessagerieDto"
               }
             },
             "text/json": {
               "schema": {
-                "$ref": "#/components/schemas/Messagerie"
+                "$ref": "#/components/schemas/MessagerieDto"
               }
             },
             "application/*+json": {
               "schema": {
-                "$ref": "#/components/schemas/Messagerie"
+                "$ref": "#/components/schemas/MessagerieDto"
               }
             }
           }
@@ -811,17 +1105,17 @@
             "content": {
               "text/plain": {
                 "schema": {
-                  "$ref": "#/components/schemas/Messagerie"
+                  "$ref": "#/components/schemas/MessagerieDto"
                 }
               },
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Messagerie"
+                  "$ref": "#/components/schemas/MessagerieDto"
                 }
               },
               "text/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Messagerie"
+                  "$ref": "#/components/schemas/MessagerieDto"
                 }
               }
             }
@@ -851,17 +1145,17 @@
             "content": {
               "text/plain": {
                 "schema": {
-                  "$ref": "#/components/schemas/Messagerie"
+                  "$ref": "#/components/schemas/MessagerieDto"
                 }
               },
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Messagerie"
+                  "$ref": "#/components/schemas/MessagerieDto"
                 }
               },
               "text/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Messagerie"
+                  "$ref": "#/components/schemas/MessagerieDto"
                 }
               }
             }
@@ -887,17 +1181,17 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/Messagerie"
+                "$ref": "#/components/schemas/MessagerieDto"
               }
             },
             "text/json": {
               "schema": {
-                "$ref": "#/components/schemas/Messagerie"
+                "$ref": "#/components/schemas/MessagerieDto"
               }
             },
             "application/*+json": {
               "schema": {
-                "$ref": "#/components/schemas/Messagerie"
+                "$ref": "#/components/schemas/MessagerieDto"
               }
             }
           }
@@ -930,6 +1224,104 @@
         }
       }
     },
+    "/SystemRec/Messageries/ByUtilisateur/{utilisateurId}": {
+      "get": {
+        "tags": [
+          "Messageries"
+        ],
+        "parameters": [
+          {
+            "name": "utilisateurId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/MessagerieDto"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/MessagerieDto"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/MessagerieDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/SystemRec/Messageries/BySpeculation/{speculationId}": {
+      "get": {
+        "tags": [
+          "Messageries"
+        ],
+        "parameters": [
+          {
+            "name": "speculationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/MessagerieDto"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/MessagerieDto"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/MessagerieDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/SystemRec/RecSousTypes": {
       "get": {
         "tags": [
@@ -943,7 +1335,7 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/RecSousType"
+                    "$ref": "#/components/schemas/RecSousTypeDto"
                   }
                 }
               },
@@ -951,7 +1343,7 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/RecSousType"
+                    "$ref": "#/components/schemas/RecSousTypeDto"
                   }
                 }
               },
@@ -959,7 +1351,7 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/RecSousType"
+                    "$ref": "#/components/schemas/RecSousTypeDto"
                   }
                 }
               }
@@ -975,17 +1367,17 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/RecSousType"
+                "$ref": "#/components/schemas/RecSousTypeDto"
               }
             },
             "text/json": {
               "schema": {
-                "$ref": "#/components/schemas/RecSousType"
+                "$ref": "#/components/schemas/RecSousTypeDto"
               }
             },
             "application/*+json": {
               "schema": {
-                "$ref": "#/components/schemas/RecSousType"
+                "$ref": "#/components/schemas/RecSousTypeDto"
               }
             }
           }
@@ -996,17 +1388,17 @@
             "content": {
               "text/plain": {
                 "schema": {
-                  "$ref": "#/components/schemas/RecSousType"
+                  "$ref": "#/components/schemas/RecSousTypeDto"
                 }
               },
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/RecSousType"
+                  "$ref": "#/components/schemas/RecSousTypeDto"
                 }
               },
               "text/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/RecSousType"
+                  "$ref": "#/components/schemas/RecSousTypeDto"
                 }
               }
             }
@@ -1036,17 +1428,17 @@
             "content": {
               "text/plain": {
                 "schema": {
-                  "$ref": "#/components/schemas/RecSousType"
+                  "$ref": "#/components/schemas/RecSousTypeDto"
                 }
               },
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/RecSousType"
+                  "$ref": "#/components/schemas/RecSousTypeDto"
                 }
               },
               "text/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/RecSousType"
+                  "$ref": "#/components/schemas/RecSousTypeDto"
                 }
               }
             }
@@ -1072,17 +1464,17 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/RecSousType"
+                "$ref": "#/components/schemas/RecSousTypeDto"
               }
             },
             "text/json": {
               "schema": {
-                "$ref": "#/components/schemas/RecSousType"
+                "$ref": "#/components/schemas/RecSousTypeDto"
               }
             },
             "application/*+json": {
               "schema": {
-                "$ref": "#/components/schemas/RecSousType"
+                "$ref": "#/components/schemas/RecSousTypeDto"
               }
             }
           }
@@ -1111,6 +1503,104 @@
         "responses": {
           "200": {
             "description": "OK"
+          }
+        }
+      }
+    },
+    "/SystemRec/RecSousTypes/BySousType/{sousTypeId}": {
+      "get": {
+        "tags": [
+          "RecSousTypes"
+        ],
+        "parameters": [
+          {
+            "name": "sousTypeId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/RecSousTypeDto"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/RecSousTypeDto"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/RecSousTypeDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/SystemRec/RecSousTypes/ByTypeReclamation/{typeReclamationId}": {
+      "get": {
+        "tags": [
+          "RecSousTypes"
+        ],
+        "parameters": [
+          {
+            "name": "typeReclamationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/RecSousTypeDto"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/RecSousTypeDto"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/RecSousTypeDto"
+                  }
+                }
+              }
+            }
           }
         }
       }
@@ -1313,7 +1803,7 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/Speculation"
+                    "$ref": "#/components/schemas/SpeculationDto"
                   }
                 }
               },
@@ -1321,7 +1811,7 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/Speculation"
+                    "$ref": "#/components/schemas/SpeculationDto"
                   }
                 }
               },
@@ -1329,7 +1819,7 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/Speculation"
+                    "$ref": "#/components/schemas/SpeculationDto"
                   }
                 }
               }
@@ -1345,17 +1835,17 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/Speculation"
+                "$ref": "#/components/schemas/SpeculationDto"
               }
             },
             "text/json": {
               "schema": {
-                "$ref": "#/components/schemas/Speculation"
+                "$ref": "#/components/schemas/SpeculationDto"
               }
             },
             "application/*+json": {
               "schema": {
-                "$ref": "#/components/schemas/Speculation"
+                "$ref": "#/components/schemas/SpeculationDto"
               }
             }
           }
@@ -1366,17 +1856,17 @@
             "content": {
               "text/plain": {
                 "schema": {
-                  "$ref": "#/components/schemas/Speculation"
+                  "$ref": "#/components/schemas/SpeculationDto"
                 }
               },
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Speculation"
+                  "$ref": "#/components/schemas/SpeculationDto"
                 }
               },
               "text/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Speculation"
+                  "$ref": "#/components/schemas/SpeculationDto"
                 }
               }
             }
@@ -1406,17 +1896,17 @@
             "content": {
               "text/plain": {
                 "schema": {
-                  "$ref": "#/components/schemas/Speculation"
+                  "$ref": "#/components/schemas/SpeculationDto"
                 }
               },
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Speculation"
+                  "$ref": "#/components/schemas/SpeculationDto"
                 }
               },
               "text/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Speculation"
+                  "$ref": "#/components/schemas/SpeculationDto"
                 }
               }
             }
@@ -1442,17 +1932,17 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/Speculation"
+                "$ref": "#/components/schemas/SpeculationDto"
               }
             },
             "text/json": {
               "schema": {
-                "$ref": "#/components/schemas/Speculation"
+                "$ref": "#/components/schemas/SpeculationDto"
               }
             },
             "application/*+json": {
               "schema": {
-                "$ref": "#/components/schemas/Speculation"
+                "$ref": "#/components/schemas/SpeculationDto"
               }
             }
           }
@@ -1481,6 +1971,104 @@
         "responses": {
           "200": {
             "description": "OK"
+          }
+        }
+      }
+    },
+    "/SystemRec/Speculations/ByUtilisateur/{utilisateurId}": {
+      "get": {
+        "tags": [
+          "Speculations"
+        ],
+        "parameters": [
+          {
+            "name": "utilisateurId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SpeculationDto"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SpeculationDto"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SpeculationDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/SystemRec/Speculations/ByCentre/{centreId}": {
+      "get": {
+        "tags": [
+          "Speculations"
+        ],
+        "parameters": [
+          {
+            "name": "centreId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SpeculationDto"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SpeculationDto"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SpeculationDto"
+                  }
+                }
+              }
+            }
           }
         }
       }
@@ -1670,94 +2258,51 @@
         }
       }
     },
-    "/SystemRec/Usines": {
+    "/SystemRec/Usine": {
       "get": {
         "tags": [
-          "Usines"
+          "Usine"
         ],
         "responses": {
           "200": {
-            "description": "OK",
-            "content": {
-              "text/plain": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/Usine"
-                  }
-                }
-              },
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/Usine"
-                  }
-                }
-              },
-              "text/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/Usine"
-                  }
-                }
-              }
-            }
+            "description": "OK"
           }
         }
       },
       "post": {
         "tags": [
-          "Usines"
+          "Usine"
         ],
         "requestBody": {
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/Usine"
+                "$ref": "#/components/schemas/UsineDto"
               }
             },
             "text/json": {
               "schema": {
-                "$ref": "#/components/schemas/Usine"
+                "$ref": "#/components/schemas/UsineDto"
               }
             },
             "application/*+json": {
               "schema": {
-                "$ref": "#/components/schemas/Usine"
+                "$ref": "#/components/schemas/UsineDto"
               }
             }
           }
         },
         "responses": {
           "200": {
-            "description": "OK",
-            "content": {
-              "text/plain": {
-                "schema": {
-                  "$ref": "#/components/schemas/Usine"
-                }
-              },
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Usine"
-                }
-              },
-              "text/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Usine"
-                }
-              }
-            }
+            "description": "OK"
           }
         }
       }
     },
-    "/SystemRec/Usines/{id}": {
+    "/SystemRec/Usine/{id}": {
       "get": {
         "tags": [
-          "Usines"
+          "Usine"
         ],
         "parameters": [
           {
@@ -1772,30 +2317,13 @@
         ],
         "responses": {
           "200": {
-            "description": "OK",
-            "content": {
-              "text/plain": {
-                "schema": {
-                  "$ref": "#/components/schemas/Usine"
-                }
-              },
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Usine"
-                }
-              },
-              "text/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Usine"
-                }
-              }
-            }
+            "description": "OK"
           }
         }
       },
       "put": {
         "tags": [
-          "Usines"
+          "Usine"
         ],
         "parameters": [
           {
@@ -1812,17 +2340,17 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/Usine"
+                "$ref": "#/components/schemas/UsineDto"
               }
             },
             "text/json": {
               "schema": {
-                "$ref": "#/components/schemas/Usine"
+                "$ref": "#/components/schemas/UsineDto"
               }
             },
             "application/*+json": {
               "schema": {
-                "$ref": "#/components/schemas/Usine"
+                "$ref": "#/components/schemas/UsineDto"
               }
             }
           }
@@ -1835,7 +2363,7 @@
       },
       "delete": {
         "tags": [
-          "Usines"
+          "Usine"
         ],
         "parameters": [
           {
@@ -1855,46 +2383,43 @@
         }
       }
     },
-    "/SystemRec/Utilisateurs": {
+    "/SystemRec/Usine/ByUtilisateur/{utilisateurId}": {
       "get": {
         "tags": [
-          "Utilisateurs"
+          "Usine"
+        ],
+        "parameters": [
+          {
+            "name": "utilisateurId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
         ],
         "responses": {
           "200": {
-            "description": "OK",
-            "content": {
-              "text/plain": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/Utilisateur"
-                  }
-                }
-              },
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/Utilisateur"
-                  }
-                }
-              },
-              "text/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/Utilisateur"
-                  }
-                }
-              }
-            }
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/SystemRec/Utilisateur": {
+      "get": {
+        "tags": [
+          "Utilisateur"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
           }
         }
       },
       "post": {
         "tags": [
-          "Utilisateurs"
+          "Utilisateur"
         ],
         "requestBody": {
           "content": {
@@ -1917,32 +2442,15 @@
         },
         "responses": {
           "200": {
-            "description": "OK",
-            "content": {
-              "text/plain": {
-                "schema": {
-                  "$ref": "#/components/schemas/Utilisateur"
-                }
-              },
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Utilisateur"
-                }
-              },
-              "text/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Utilisateur"
-                }
-              }
-            }
+            "description": "OK"
           }
         }
       }
     },
-    "/SystemRec/Utilisateurs/{id}": {
+    "/SystemRec/Utilisateur/{id}": {
       "get": {
         "tags": [
-          "Utilisateurs"
+          "Utilisateur"
         ],
         "parameters": [
           {
@@ -1957,30 +2465,13 @@
         ],
         "responses": {
           "200": {
-            "description": "OK",
-            "content": {
-              "text/plain": {
-                "schema": {
-                  "$ref": "#/components/schemas/Utilisateur"
-                }
-              },
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Utilisateur"
-                }
-              },
-              "text/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Utilisateur"
-                }
-              }
-            }
+            "description": "OK"
           }
         }
       },
       "put": {
         "tags": [
-          "Utilisateurs"
+          "Utilisateur"
         ],
         "parameters": [
           {
@@ -2020,7 +2511,7 @@
       },
       "delete": {
         "tags": [
-          "Utilisateurs"
+          "Utilisateur"
         ],
         "parameters": [
           {
@@ -2043,23 +2534,27 @@
   },
   "components": {
     "schemas": {
-      "Article": {
+      "ArticleDto": {
         "type": "object",
         "properties": {
           "id": {
             "type": "string",
             "format": "uuid"
           },
-          "isActif": {
-            "type": "boolean"
-          },
           "label": {
             "type": "string",
             "nullable": true
           },
+          "isActif": {
+            "type": "boolean"
+          },
           "fkSpeculation": {
             "type": "string",
             "format": "uuid"
+          },
+          "speculationLabel": {
+            "type": "string",
+            "nullable": true
           }
         },
         "additionalProperties": false
@@ -2085,7 +2580,7 @@
         },
         "additionalProperties": false
       },
-      "CentreSpeculation": {
+      "CentreSpeculationDto": {
         "type": "object",
         "properties": {
           "id": {
@@ -2103,22 +2598,22 @@
             "type": "string",
             "format": "uuid"
           },
+          "centreLabel": {
+            "type": "string",
+            "nullable": true
+          },
           "fkSpeculation": {
             "type": "string",
             "format": "uuid"
+          },
+          "speculationLabel": {
+            "type": "string",
+            "nullable": true
           }
         },
         "additionalProperties": false
       },
-      "FicheReclamation": {
-        "required": [
-          "datecloture",
-          "dateconsultationreponse",
-          "datereception",
-          "dateReclamation",
-          "datereponsecommen",
-          "datereponsereclamat"
-        ],
+      "FicheReclamationDto": {
         "type": "object",
         "properties": {
           "id": {
@@ -2142,19 +2637,19 @@
           },
           "dateReclamation": {
             "type": "string",
-            "format": "date"
+            "format": "date-time"
           },
           "datecloture": {
             "type": "string",
-            "format": "date"
+            "format": "date-time"
           },
           "datereponsereclamat": {
             "type": "string",
-            "format": "date"
+            "format": "date-time"
           },
           "datereponsecommen": {
             "type": "string",
-            "format": "date"
+            "format": "date-time"
           },
           "consultReponse": {
             "type": "string",
@@ -2162,7 +2657,7 @@
           },
           "dateconsultationreponse": {
             "type": "string",
-            "format": "date"
+            "format": "date-time"
           },
           "commentaireaudit": {
             "type": "string",
@@ -2174,7 +2669,7 @@
           },
           "datereception": {
             "type": "string",
-            "format": "date"
+            "format": "date-time"
           },
           "numerocamion": {
             "type": "integer",
@@ -2192,18 +2687,30 @@
             "type": "string",
             "format": "uuid"
           },
+          "centreLabel": {
+            "type": "string",
+            "nullable": true
+          },
           "fkRec_soustype": {
             "type": "string",
             "format": "uuid"
           },
+          "recSousTypeLabel": {
+            "type": "string",
+            "nullable": true
+          },
           "fkUsine": {
             "type": "string",
             "format": "uuid"
+          },
+          "usineName": {
+            "type": "string",
+            "nullable": true
           }
         },
         "additionalProperties": false
       },
-      "Messagerie": {
+      "MessagerieDto": {
         "type": "object",
         "properties": {
           "id": {
@@ -2217,14 +2724,22 @@
             "type": "string",
             "format": "uuid"
           },
+          "utilisateurNom": {
+            "type": "string",
+            "nullable": true
+          },
           "fkSpeculation": {
             "type": "string",
             "format": "uuid"
+          },
+          "speculationLabel": {
+            "type": "string",
+            "nullable": true
           }
         },
         "additionalProperties": false
       },
-      "RecSousType": {
+      "RecSousTypeDto": {
         "type": "object",
         "properties": {
           "id": {
@@ -2238,9 +2753,17 @@
             "type": "string",
             "format": "uuid"
           },
+          "sousTypeLabel": {
+            "type": "string",
+            "nullable": true
+          },
           "fkTypeReclamation": {
             "type": "string",
             "format": "uuid"
+          },
+          "typeReclamationLabel": {
+            "type": "string",
+            "nullable": true
           }
         },
         "additionalProperties": false
@@ -2270,7 +2793,7 @@
         },
         "additionalProperties": false
       },
-      "Speculation": {
+      "SpeculationDto": {
         "type": "object",
         "properties": {
           "id": {
@@ -2291,6 +2814,10 @@
           "fkUtilisateur": {
             "type": "string",
             "format": "uuid"
+          },
+          "utilisateurNomPrenom": {
+            "type": "string",
+            "nullable": true
           }
         },
         "additionalProperties": false
@@ -2312,7 +2839,7 @@
         },
         "additionalProperties": false
       },
-      "Usine": {
+      "UsineDto": {
         "type": "object",
         "properties": {
           "id": {
@@ -2329,6 +2856,10 @@
           "fkUtilisateur": {
             "type": "string",
             "format": "uuid"
+          },
+          "utilisateurNomPrenom": {
+            "type": "string",
+            "nullable": true
           }
         },
         "additionalProperties": false
