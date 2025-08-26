@@ -15,13 +15,28 @@ namespace SystemRec.Api.Controllers
             _unitOfWork = unitOfWork;
         }
 
-        //  GET: All Utilisateurs (only active)
+        // GET: All Utilisateurs (active + inactive)
+        [HttpGet("all")]
+        public async Task<IActionResult> GetAllUsers()
+        {
+            var users = await _unitOfWork.Repository<Utilisateur>().GetAllAsync();
+            return Ok(users);
+        }
+
+        // GET: Active Utilisateurs only
         [HttpGet]
-        public async Task<IActionResult> GetAll()
+        public async Task<IActionResult> GetActiveUsers()
         {
             var users = await _unitOfWork.Repository<Utilisateur>().GetAllAsync(u => u.IsActif);
             return Ok(users);
         }
+
+
+
+
+
+
+
 
         //  GET: Utilisateur by ID
         [HttpGet("{id}")]

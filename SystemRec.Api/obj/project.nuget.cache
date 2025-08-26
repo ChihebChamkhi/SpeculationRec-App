@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "GPaKF7Zpmb0=",
+  "dgSpecHash": "8MQR/JEb1zM=",
   "success": true,
-  "projectFilePath": "C:\\Users\\Chiheb\\Desktop\\SystemRec\\SystemRec.Api\\SystemRec.Api.csproj",
+  "projectFilePath": "C:\\Users\\Chiheb\\Desktop\\RecSystem\\Backend\\SystemRec.Api\\SystemRec.Api.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\Chiheb\\.nuget\\packages\\automapper\\12.0.1\\automapper.12.0.1.nupkg.sha512",
     "C:\\Users\\Chiheb\\.nuget\\packages\\automapper.extensions.microsoft.dependencyinjection\\12.0.1\\automapper.extensions.microsoft.dependencyinjection.12.0.1.nupkg.sha512",

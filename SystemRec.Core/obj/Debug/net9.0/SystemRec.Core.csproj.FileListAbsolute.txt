@@ -11,3 +11,16 @@ C:\Users\Chiheb\Desktop\SystemRec\SystemRec.Core\obj\Debug\net9.0\refint\SystemR
 C:\Users\Chiheb\Desktop\SystemRec\SystemRec.Core\obj\Debug\net9.0\SystemRec.Core.pdb
 C:\Users\Chiheb\Desktop\SystemRec\SystemRec.Core\obj\Debug\net9.0\ref\SystemRec.Core.dll
 C:\Users\Chiheb\Desktop\SystemRec\SystemRec.Core\obj\Debug\net9.0\SystemRec.Core.sourcelink.json
+C:\Users\Chiheb\Desktop\RecSystem\Backend\SystemRec.Core\bin\Debug\net9.0\SystemRec.Core.deps.json
+C:\Users\Chiheb\Desktop\RecSystem\Backend\SystemRec.Core\bin\Debug\net9.0\SystemRec.Core.dll
+C:\Users\Chiheb\Desktop\RecSystem\Backend\SystemRec.Core\bin\Debug\net9.0\SystemRec.Core.pdb
+C:\Users\Chiheb\Desktop\RecSystem\Backend\SystemRec.Core\obj\Debug\net9.0\SystemRec.Core.csproj.AssemblyReference.cache
+C:\Users\Chiheb\Desktop\RecSystem\Backend\SystemRec.Core\obj\Debug\net9.0\SystemRec.Core.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Chiheb\Desktop\RecSystem\Backend\SystemRec.Core\obj\Debug\net9.0\SystemRec.Core.AssemblyInfoInputs.cache
+C:\Users\Chiheb\Desktop\RecSystem\Backend\SystemRec.Core\obj\Debug\net9.0\SystemRec.Core.AssemblyInfo.cs
+C:\Users\Chiheb\Desktop\RecSystem\Backend\SystemRec.Core\obj\Debug\net9.0\SystemRec.Core.csproj.CoreCompileInputs.cache
+C:\Users\Chiheb\Desktop\RecSystem\Backend\SystemRec.Core\obj\Debug\net9.0\SystemRec.Core.sourcelink.json
+C:\Users\Chiheb\Desktop\RecSystem\Backend\SystemRec.Core\obj\Debug\net9.0\SystemRec.Core.dll
+C:\Users\Chiheb\Desktop\RecSystem\Backend\SystemRec.Core\obj\Debug\net9.0\refint\SystemRec.Core.dll
+C:\Users\Chiheb\Desktop\RecSystem\Backend\SystemRec.Core\obj\Debug\net9.0\SystemRec.Core.pdb
+C:\Users\Chiheb\Desktop\RecSystem\Backend\SystemRec.Core\obj\Debug\net9.0\ref\SystemRec.Core.dll

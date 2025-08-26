@@ -4867,11 +4867,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\Chiheb\\Desktop\\SystemRec\\SystemRec.Infrastructure\\SystemRec.Infrastructure.csproj",
+      "projectUniqueName": "C:\\Users\\Chiheb\\Desktop\\RecSystem\\Backend\\SystemRec.Infrastructure\\SystemRec.Infrastructure.csproj",
       "projectName": "SystemRec.Infrastructure",
-      "projectPath": "C:\\Users\\Chiheb\\Desktop\\SystemRec\\SystemRec.Infrastructure\\SystemRec.Infrastructure.csproj",
+      "projectPath": "C:\\Users\\Chiheb\\Desktop\\RecSystem\\Backend\\SystemRec.Infrastructure\\SystemRec.Infrastructure.csproj",
       "packagesPath": "C:\\Users\\Chiheb\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\Chiheb\\Desktop\\SystemRec\\SystemRec.Infrastructure\\obj\\",
+      "outputPath": "C:\\Users\\Chiheb\\Desktop\\RecSystem\\Backend\\SystemRec.Infrastructure\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -4892,8 +4892,8 @@
         "net9.0": {
           "targetAlias": "net9.0",
           "projectReferences": {
-            "C:\\Users\\Chiheb\\Desktop\\SystemRec\\SystemRec.Core\\SystemRec.Core.csproj": {
-              "projectPath": "C:\\Users\\Chiheb\\Desktop\\SystemRec\\SystemRec.Core\\SystemRec.Core.csproj"
+            "C:\\Users\\Chiheb\\Desktop\\RecSystem\\Backend\\SystemRec.Core\\SystemRec.Core.csproj": {
+              "projectPath": "C:\\Users\\Chiheb\\Desktop\\RecSystem\\Backend\\SystemRec.Core\\SystemRec.Core.csproj"
             }
           }
         }

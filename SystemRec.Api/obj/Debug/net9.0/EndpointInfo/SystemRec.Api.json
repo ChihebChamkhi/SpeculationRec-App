@@ -2406,6 +2406,18 @@
         }
       }
     },
+    "/SystemRec/Utilisateur/all": {
+      "get": {
+        "tags": [
+          "Utilisateur"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
     "/SystemRec/Utilisateur": {
       "get": {
         "tags": [

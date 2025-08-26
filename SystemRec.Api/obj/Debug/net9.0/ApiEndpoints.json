@@ -1389,7 +1389,7 @@
   },
   {
     "ContainingType": "SystemRec.Api.Controllers.UtilisateurController",
-    "Method": "GetAll",
+    "Method": "GetActiveUsers",
     "RelativePath": "SystemRec/Utilisateur",
     "HttpMethod": "GET",
     "IsController": true,
@@ -1464,6 +1464,16 @@
         "IsRequired": true
       }
     ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SystemRec.Api.Controllers.UtilisateurController",
+    "Method": "GetAllUsers",
+    "RelativePath": "SystemRec/Utilisateur/all",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
     "ReturnTypes": []
   }
 ]

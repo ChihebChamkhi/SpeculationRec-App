@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "v4Vl4TPm68w=",
+  "dgSpecHash": "0bQnEGX6FKQ=",
   "success": true,
-  "projectFilePath": "C:\\Users\\Chiheb\\Desktop\\SystemRec\\SystemRec.Core\\SystemRec.Core.csproj",
+  "projectFilePath": "C:\\Users\\Chiheb\\Desktop\\RecSystem\\Backend\\SystemRec.Core\\SystemRec.Core.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\Chiheb\\.nuget\\packages\\castle.core\\5.1.1\\castle.core.5.1.1.nupkg.sha512",
     "C:\\Users\\Chiheb\\.nuget\\packages\\microsoft.entityframeworkcore\\9.0.7\\microsoft.entityframeworkcore.9.0.7.nupkg.sha512",
