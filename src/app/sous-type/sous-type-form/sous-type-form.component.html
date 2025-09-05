@@ -1,0 +1,36 @@
+<div class="main-content">
+  <div class="container-fluid">
+
+    <div class="card mt-4">
+      <div class="card-header card-header-primary">
+        <h4 class="card-title">{{ isEdit ? 'Modifier SousType' : 'Ajouter SousType' }}</h4>
+        <p class="card-category">{{ isEdit ? 'Modification du sous-type' : 'Formulaire pour créer un sous-type' }}</p>
+      </div>
+
+      <div class="card-body" [class.opacity-50]="loading">
+        <form [formGroup]="form" (ngSubmit)="submit()">
+
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <mat-form-field class="w-100" appearance="outline">
+                <mat-label>Label</mat-label>
+                <input matInput formControlName="label" placeholder="Label">
+              </mat-form-field>
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <mat-slide-toggle formControlName="isActif">Actif</mat-slide-toggle>
+            </div>
+          </div>
+
+          <div class="button-group mt-3">
+            <button type="submit" mat-raised-button class="btn-ajouter">{{ isEdit ? 'Modifier' : 'Ajouter' }}</button>
+            <button type="button" mat-raised-button class="btn-annuler" (click)="cancel()">Annuler</button>
+          </div>
+
+        </form>
+      </div>
+    </div>
+
+  </div>
+</div>

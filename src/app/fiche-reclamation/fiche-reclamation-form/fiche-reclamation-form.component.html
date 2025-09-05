@@ -1,0 +1,198 @@
+<div class="main-content">
+    <div class="container-fluid">
+  
+      <div class="card mt-4">
+        <div class="card-header card-header-primary">
+          <h4 class="card-title">{{ isEdit ? 'Modifier Fiche' : 'Ajouter Fiche' }}</h4>
+          <p class="card-category">{{ isEdit ? 'Modification de la fiche' : 'Formulaire pour créer une fiche' }}</p>
+        </div>
+  
+        <div class="card-body" [class.opacity-50]="loading">
+          <form [formGroup]="form" (ngSubmit)="submit()">
+  
+            <div class="row">
+  
+              <!-- Lot -->
+              <div class="col-md-4 mb-3">
+                <mat-form-field class="w-100" appearance="outline">
+                  <mat-label>Lot</mat-label>
+                  <input matInput type="number" formControlName="lot">
+                </mat-form-field>
+              </div>
+  
+              <!-- Quantité -->
+              <div class="col-md-4 mb-3">
+                <mat-form-field class="w-100" appearance="outline">
+                  <mat-label>Quantité</mat-label>
+                  <input matInput type="number" formControlName="quantite">
+                </mat-form-field>
+              </div>
+  
+              <!-- Description -->
+              <div class="col-md-4 mb-3">
+                <mat-form-field class="w-100" appearance="outline">
+                  <mat-label>Description</mat-label>
+                  <input matInput formControlName="description">
+                </mat-form-field>
+              </div>
+  
+              <!-- Centre Spéculation -->
+              <div class="col-md-4 mb-3">
+                <mat-form-field class="w-100" appearance="outline">
+                  <mat-label>Centre Spéculation</mat-label>
+                  <mat-select formControlName="fkCentreSpeculation">
+                    <mat-option *ngFor="let c of centres" [value]="c.id">
+                      {{ c.centreLabel || c.id | slice:0:8 }}
+                    </mat-option>
+                  </mat-select>
+                </mat-form-field>
+              </div>
+  
+              <!-- Rec Sous Type -->
+              <div class="col-md-4 mb-3">
+                <mat-form-field class="w-100" appearance="outline">
+                  <mat-label>Type Réclamation</mat-label>
+                  <mat-select formControlName="fkRec_soustype">
+                    <mat-option *ngFor="let r of recSousTypes" [value]="r.id">
+                      {{ r.typeReclamationLabel || r.id | slice:0:8 }}
+                    </mat-option>
+                  </mat-select>
+                </mat-form-field>
+              </div>
+  
+              <!-- Usine -->
+              <div class="col-md-4 mb-3">
+                <mat-form-field class="w-100" appearance="outline">
+                  <mat-label>Usine</mat-label>
+                  <mat-select formControlName="fkUsine">
+                    <mat-option *ngFor="let u of usines" [value]="u.id">
+                      {{ u.nomUsine || u.id | slice:0:8 }}
+                    </mat-option>
+                  </mat-select>
+                </mat-form-field>
+              </div>
+  
+              <!-- Numéro Camion -->
+              <div class="col-md-4 mb-3">
+                <mat-form-field class="w-100" appearance="outline">
+                  <mat-label>Numéro Camion</mat-label>
+                  <input matInput type="number" formControlName="numeroCamion">
+                </mat-form-field>
+              </div>
+  
+              <!-- Numéro Bâtiment -->
+              <div class="col-md-4 mb-3">
+                <mat-form-field class="w-100" appearance="outline">
+                  <mat-label>Numéro Bâtiment</mat-label>
+                  <input matInput type="number" formControlName="numeroBatiment">
+                </mat-form-field>
+              </div>
+  
+              <!-- Date fields with unique template references -->
+              <div class="col-md-4 mb-3">
+                <mat-form-field class="w-100" appearance="outline">
+                  <mat-label>Date Réclamation</mat-label>
+                  <input matInput [matDatepicker]="dpDateReclamation" formControlName="dateReclamation">
+                  <mat-datepicker-toggle matSuffix [for]="dpDateReclamation"></mat-datepicker-toggle>
+                  <mat-datepicker #dpDateReclamation></mat-datepicker>
+                </mat-form-field>
+              </div>
+  
+              <div class="col-md-4 mb-3">
+                <mat-form-field class="w-100" appearance="outline">
+                  <mat-label>Date Clôture</mat-label>
+                  <input matInput [matDatepicker]="dpDateCloture" formControlName="dateCloture">
+                  <mat-datepicker-toggle matSuffix [for]="dpDateCloture"></mat-datepicker-toggle>
+                  <mat-datepicker #dpDateCloture></mat-datepicker>
+                </mat-form-field>
+              </div>
+  
+              <div class="col-md-4 mb-3">
+                <mat-form-field class="w-100" appearance="outline">
+                  <mat-label>Date Réponse Réclamat</mat-label>
+                  <input matInput [matDatepicker]="dpDateReponseReclamat" formControlName="dateReponseReclamat">
+                  <mat-datepicker-toggle matSuffix [for]="dpDateReponseReclamat"></mat-datepicker-toggle>
+                  <mat-datepicker #dpDateReponseReclamat></mat-datepicker>
+                </mat-form-field>
+              </div>
+  
+              <div class="col-md-4 mb-3">
+                <mat-form-field class="w-100" appearance="outline">
+                  <mat-label>Date Réponse Commen</mat-label>
+                  <input matInput [matDatepicker]="dpDateReponseCommen" formControlName="dateReponseCommen">
+                  <mat-datepicker-toggle matSuffix [for]="dpDateReponseCommen"></mat-datepicker-toggle>
+                  <mat-datepicker #dpDateReponseCommen></mat-datepicker>
+                </mat-form-field>
+              </div>
+  
+              <div class="col-md-4 mb-3">
+                <mat-form-field class="w-100" appearance="outline">
+                  <mat-label>Date Consultation Réponse</mat-label>
+                  <input matInput [matDatepicker]="dpDateConsultationReponse" formControlName="dateConsultationReponse">
+                  <mat-datepicker-toggle matSuffix [for]="dpDateConsultationReponse"></mat-datepicker-toggle>
+                  <mat-datepicker #dpDateConsultationReponse></mat-datepicker>
+                </mat-form-field>
+              </div>
+  
+              <div class="col-md-4 mb-3">
+                <mat-form-field class="w-100" appearance="outline">
+                  <mat-label>Date Réception</mat-label>
+                  <input matInput [matDatepicker]="dpDateReception" formControlName="dateReception">
+                  <mat-datepicker-toggle matSuffix [for]="dpDateReception"></mat-datepicker-toggle>
+                  <mat-datepicker #dpDateReception></mat-datepicker>
+                </mat-form-field>
+              </div>
+  
+              <!-- Text fields -->
+              <div class="col-md-4 mb-3">
+                <mat-form-field class="w-100" appearance="outline">
+                  <mat-label>Consult Réponse</mat-label>
+                  <input matInput formControlName="consultReponse">
+                </mat-form-field>
+              </div>
+  
+              <div class="col-md-4 mb-3">
+                <mat-form-field class="w-100" appearance="outline">
+                  <mat-label>Commentaire Audit</mat-label>
+                  <input matInput formControlName="commentaireAudit">
+                </mat-form-field>
+              </div>
+  
+              <div class="col-md-4 mb-3">
+                <mat-form-field class="w-100" appearance="outline">
+                  <mat-label>Réponse Réclamation</mat-label>
+                  <input matInput formControlName="reponseReclamation">
+                </mat-form-field>
+              </div>
+  
+              <div class="col-md-4 mb-3">
+                <mat-form-field class="w-100" appearance="outline">
+                  <mat-label>Responsable Saisie</mat-label>
+                  <input matInput formControlName="respsaisie">
+                </mat-form-field>
+              </div>
+  
+              <!-- Actif toggle -->
+              <div class="col-12 mb-3">
+                <mat-slide-toggle formControlName="isActif" color="primary">Actif</mat-slide-toggle>
+              </div>
+  
+            </div>
+  
+            <!-- Buttons -->
+            <div class="button-group">
+              <button mat-raised-button type="submit" [disabled]="loading" class="btn-ajouter">
+                {{ isEdit ? 'Modifier' : 'Ajouter' }}
+              </button>
+              <button mat-raised-button type="button" (click)="cancel()" [disabled]="loading" class="btn-annuler">
+                Annuler
+              </button>
+            </div>
+  
+          </form>
+        </div>
+      </div>
+  
+    </div>
+  </div>
+  

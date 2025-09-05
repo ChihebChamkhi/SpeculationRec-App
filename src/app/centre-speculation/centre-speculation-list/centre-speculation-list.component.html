@@ -1,0 +1,52 @@
+<div class="main-content">
+    <div class="container-fluid">
+      <div class="card">
+        <div class="card-header card-header-primary">
+          <h4 class="card-title">Centre Speculations</h4>
+          <p class="card-category">Liste des associations centres - spéculations</p>
+        </div>
+        <div class="card-body">
+          <div *ngIf="loading">Chargement...</div>
+          <div class="table-responsive" *ngIf="!loading">
+            <table class="table">
+              <thead class="text-primary">
+                <th>Activation</th>
+                <th>Centre</th>
+                <th>Speculation</th>
+                <th>Actif</th>
+                <th style="width:140px">Actions</th>
+              </thead>
+              <tbody>
+                <tr *ngFor="let c of centreSpeculations">
+                  <td>{{ c.activation }}</td>
+                  <td>{{ c.centreLabel }}</td>
+                  <td>{{ c.speculationLabel }}</td>
+                  <td>
+                    <span class="badge" [ngClass]="c.isActif ? 'badge-success' : 'badge-danger'">
+                      {{ c.isActif ? 'Oui' : 'Non' }}
+                    </span>
+                  </td>
+                  <td>
+                    <button mat-raised-button class="btn btn-primary btn-sm" (click)="edit(c)">
+                      <i class="material-icons">edit</i>
+                    </button>
+                    <button mat-raised-button class="btn btn-danger btn-sm" (click)="delete(c)">
+                      <i class="material-icons">delete</i>
+                    </button>
+                  </td>
+                </tr>
+                <tr *ngIf="centreSpeculations.length === 0">
+                  <td colspan="5">Aucune association.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+  
+      <button class="fab-add" (click)="add()" mat-fab aria-label="Ajouter">
+        <i class="material-icons">add</i>
+      </button>
+    </div>
+  </div>
+  

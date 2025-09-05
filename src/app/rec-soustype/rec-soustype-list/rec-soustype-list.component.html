@@ -1,0 +1,55 @@
+<div class="main-content">
+    <div class="container-fluid">
+  
+      <div class="card">
+        <div class="card-header card-header-primary">
+          <h4 class="card-title">Sous-types de réclamation</h4>
+          <p class="card-category">Liste des sous-types actifs</p>
+        </div>
+  
+        <div class="card-body">
+          <div *ngIf="loading">Chargement...</div>
+  
+          <div class="table-responsive" *ngIf="!loading">
+            <table class="table">
+              <thead class="text-primary">
+                <th>Sous-type</th>
+                <th>Type Réclamation</th>
+                <th>Actif</th>
+                <th style="width:140px">Actions</th>
+              </thead>
+              <tbody>
+                <tr *ngFor="let r of recs">
+                  <td>{{ r.sousTypeLabel }}</td>
+                  <td>{{ r.typeReclamationLabel }}</td>
+                  <td>
+                    <span class="badge" [ngClass]="r.isActif ? 'badge-success' : 'badge-danger'">
+                      {{ r.isActif ? 'Oui' : 'Non' }}
+                    </span>
+                  </td>
+                  <td>
+                    <button mat-raised-button class="btn btn-primary btn-sm" (click)="editRec(r)">
+                      <i class="material-icons">edit</i>
+                    </button>
+                    <button mat-raised-button class="btn btn-danger btn-sm" (click)="deleteRec(r)">
+                      <i class="material-icons">delete</i>
+                    </button>
+                  </td>
+                </tr>
+                <tr *ngIf="recs.length === 0">
+                  <td colspan="4">Aucun sous-type.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+  
+      <!-- Floating Add Button -->
+      <button class="fab-add" (click)="addRec()" mat-fab aria-label="Ajouter">
+        <i class="material-icons">add</i>
+      </button>
+  
+    </div>
+  </div>
+  

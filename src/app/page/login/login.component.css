@@ -1,0 +1,129 @@
+.container {
+  height: 100%;
+  position: relative;
+  z-index: 1;
+}
+
+.background {
+  background: url("../../../assets/img/p4.jpg") no-repeat center center;
+  background-size: cover;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  padding: 20px;
+  margin-top: 70px;
+  -webkit-animation: card 600ms forwards;
+  animation: card 600ms forwards;
+}
+
+@keyframes card {
+  from { top: -40px; }
+  to { top: 0; }
+}
+
+.card-header {
+  width: 100%;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: transparent;
+  box-shadow: none;
+}
+
+.card-header img {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 15px;
+  border: 3px solid purple;
+  box-shadow: 0 0 8px rgba(128, 0, 128, 0.4);
+}
+
+
+.card-header h4 {
+  font-size: 28px;       
+  font-weight: 700;     
+  color: #333;
+  margin-top: 10px;
+}
+
+.card-form, .form-row, .mat-form-field {
+  width: 100%;
+}
+
+.form-row {
+  display: flex;
+  align-items: center;
+  margin-top: 13px;
+}
+
+.form-row i {
+  margin-right: 18px; 
+  color: #555;
+  font-size: 22px; 
+  flex-shrink: 0;
+}
+
+.mat-form-field-appearance-outline {
+  width: 100%;
+}
+
+.mat-form-field-appearance-outline .mat-form-field-wrapper {
+  padding: 0 12px; 
+}
+
+.mat-form-field .mat-form-field-infix {
+  height: 50px; 
+  display: flex;
+  align-items: center;
+}
+
+.mat-form-field .mat-input-element {
+  height: auto;
+  font-size: 16px;
+  padding: 0;
+}
+
+
+.mat-icon-button.matSuffix {
+  height: 100%;
+  width: 50px; 
+}
+
+.card-footer {
+  margin: 10px 0;
+}
+
+.card-footer button {
+  width: 100%;
+}
+
+
+.error-msg {
+  font-weight: 600;      
+  font-size: 16px;       
+  color: red;
+  margin-top: 10px;
+  text-align: center;
+}
+
+.mat-icon-button.matSuffix {
+  height: 50px;         
+  width: 50px;         
+}
+
+.mat-icon-button.matSuffix mat-icon {
+  font-size: 24px;      
+}

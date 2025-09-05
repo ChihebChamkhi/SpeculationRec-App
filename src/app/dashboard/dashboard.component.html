@@ -1,0 +1,75 @@
+<div class="main-content">
+  <div class="container-fluid">
+    <div class="row">
+      <!-- Total Users -->
+      <div class="col-lg-3 col-md-6 col-sm-6">
+        <div class="card card-stats">
+          <div class="card-header card-header-success card-header-icon">
+            <div class="card-icon"><i class="material-icons">people</i></div>
+            <p class="card-category">Total Utilisateurs</p>
+            <h3 class="card-title">{{ totalUsers }}</h3>
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Users -->
+      <div class="col-lg-3 col-md-6 col-sm-6">
+        <div class="card card-stats">
+          <div class="card-header card-header-info card-header-icon">
+            <div class="card-icon"><i class="material-icons">person</i></div>
+            <p class="card-category">Utilisateurs Actives</p>
+            <h3 class="card-title">{{ totalActiveUsers }}</h3>
+          </div>
+        </div>
+      </div>
+
+      <!-- Inactive Users -->
+      <div class="col-lg-3 col-md-6 col-sm-6">
+        <div class="card card-stats">
+          <div class="card-header card-header-warning card-header-icon">
+            <div class="card-icon"><i class="material-icons">person_off</i></div>
+            <p class="card-category">Utilisateurs Inactives</p>
+            <h3 class="card-title">{{ totalInactiveUsers }}</h3>
+          </div>
+        </div>
+      </div>
+
+      <!-- Total Reclamations -->
+      <div class="col-lg-3 col-md-6 col-sm-6">
+        <div class="card card-stats">
+          <div class="card-header card-header-danger card-header-icon">
+            <div class="card-icon"><i class="material-icons">assignment</i></div>
+            <p class="card-category">Total Reclamations</p>
+            <h3 class="card-title">{{ totalReclamations }}</h3>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Users Pie Chart -->
+    <div class="row">
+      <div class="col-md-6">
+        <div class="card card-chart">
+          <div class="card-header card-header-success">
+            <div class="ct-chart" id="usersPieChart" style="height:400px;"></div>
+          </div>
+          <div class="card-body">
+            <h4 class="card-title text-center">Stats General Utilisateurs</h4>
+          </div>
+        </div>
+      </div>
+
+      <!-- Users vs Reclamations Bar Chart -->
+      <div class="col-md-6">
+        <div class="card card-chart">
+          <div class="card-header card-header-info">
+            <div class="ct-chart" id="usersRecsBarChart" style="height:400px;"></div>
+          </div>
+          <div class="card-body">
+            <h4 class="card-title text-center"> Utilsateurs / Reclamations</h4>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

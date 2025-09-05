@@ -1,0 +1,59 @@
+<div class="main-content">
+    <div class="container-fluid">
+  
+      <div class="card">
+        <div class="card-header card-header-primary">
+          <h4 class="card-title">Utilisateurs</h4>
+          <p class="card-category">Liste des utilisateurs actifs</p>
+        </div>
+  
+        <div class="card-body">
+          <div *ngIf="loading">Chargement...</div>
+  
+          <div class="table-responsive" *ngIf="!loading">
+            <table class="table">
+              <thead class="text-primary">
+                <th>Nom & Prénom</th>
+                <th>Matricule</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Actif</th>
+                <th style="width:140px">Actions</th>
+              </thead>
+              <tbody>
+                <tr *ngFor="let u of users">
+                  <td>{{ u.nomPrenom }}</td>
+                  <td>{{ u.matricule }}</td>
+                  <td>{{ u.adresseMessagerie }}</td>
+                  <td>{{ u.role | splitCamelCase }}</td>
+                  <td>
+                    <span class="badge" [ngClass]="u.isActif ? 'badge-success' : 'badge-danger'">
+                      {{ u.isActif ? 'Oui' : 'Non' }}
+                    </span>
+                  </td>
+                  <td>
+                    <button mat-raised-button class="btn btn-primary btn-sm" (click)="editUser(u)">
+                      <i class="material-icons">edit</i>
+                    </button>
+                    <button mat-raised-button class="btn btn-danger btn-sm" (click)="deleteUser(u)">
+                      <i class="material-icons">delete</i>
+                    </button>
+                  </td>
+                </tr>
+                <tr *ngIf="users.length === 0">
+                  <td colspan="6">Aucun utilisateur.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+  
+      <!-- Floating Add Button -->
+      <button class="fab-add" (click)="addUser()" mat-fab aria-label="Ajouter">
+        <i class="material-icons">add</i>
+      </button>
+  
+    </div>
+  </div>
+  

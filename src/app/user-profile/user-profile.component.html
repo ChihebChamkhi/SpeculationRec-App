@@ -1,0 +1,107 @@
+<div class="main-content" *ngIf="profileForm && user">
+  <div class="container-fluid">
+    <div class="row">
+
+      <!-- Left: Edit Form -->
+      <div class="col-md-8">
+        <div class="card mt-4">
+          <div class="card-header card-header-primary">
+            <h4 class="card-title">Votre Profile</h4>
+            <p class="card-category">Mettez à jour vos informations personnelles</p>
+          </div>
+
+          <div class="card-body">
+            <form [formGroup]="profileForm" (ngSubmit)="updateProfile()">
+
+              <!-- Row 1: Nom & Prénom / Matricule -->
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <mat-form-field class="w-100" appearance="outline">
+                    <mat-label>Nom & Prénom</mat-label>
+                    <input matInput placeholder="Nom et prénom" formControlName="nomPrenom">
+                  </mat-form-field>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                  <mat-form-field class="w-100" appearance="outline">
+                    <mat-label>Matricule</mat-label>
+                    <input matInput placeholder="Matricule" formControlName="matricule">
+                  </mat-form-field>
+                </div>
+              </div>
+
+              <!-- Row 2: Email / Role -->
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <mat-form-field class="w-100" appearance="outline">
+                    <mat-label>Email</mat-label>
+                    <input matInput placeholder="Email" type="email" formControlName="adresseMessagerie">
+                  </mat-form-field>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                  <mat-form-field class="w-100" appearance="outline">
+                    <mat-label>Role (non modifiable)</mat-label>
+                    <input matInput [value]="user?.role | splitCamelCase" disabled>
+                  </mat-form-field>
+                </div>
+              </div>
+
+              <!-- Password row -->
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <mat-form-field class="w-100" appearance="outline">
+                    <mat-label>Mot de passe</mat-label>
+                    <input matInput [type]="hidePassword ? 'password' : 'text'" formControlName="password" placeholder="Mot de passe">
+                    <button mat-icon-button matSuffix type="button" (click)="hidePassword = !hidePassword">
+                      <mat-icon>{{ hidePassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+                    </button>
+                    <mat-hint>Au moins 6 caractères, lettres et chiffres</mat-hint>
+                  </mat-form-field>
+                </div>
+                <div class="col-md-6 mb-3">
+                  <mat-form-field class="w-100" appearance="outline">
+                    <mat-label>Confirmer mot de passe</mat-label>
+                    <input matInput [type]="hidePassword ? 'password' : 'text'" formControlName="passwordConfirm" placeholder="Confirmer mot de passe">
+                  </mat-form-field>
+                </div>
+              </div>
+
+              <!-- Actif toggle (read-only) -->
+              <div class="mb-4">
+                <mat-slide-toggle [checked]="user?.isActif" disabled color="primary">Actif</mat-slide-toggle>
+              </div>
+
+              <!-- Buttons -->
+              <div class="button-group">
+                <button mat-raised-button type="submit" class="btn-ajouter">Modifier</button>
+              </div>
+
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Avatar Card -->
+      <div class="col-md-4">
+        <div class="card mt-4 card-profile text-center" *ngIf="user">
+          <div class="card-avatar mt-3">
+            <img class="img rounded-circle" src="../../assets/img/Poulina.jpg" alt="Avatar" width="120">
+          </div>
+          <div class="card-body">
+            <h4 class="card-title" style="font-weight: 700; font-size: 1.5rem;">
+              {{ user?.nomPrenom }}
+            </h4>
+            <h6 class="card-category text-gray" style="font-weight: 600; font-size: 1.2rem;">
+              {{ user?.role | splitCamelCase }}
+            </h6>
+            <p class="card-description" style="font-weight: 600; font-size: 1.05rem;">
+              Vous pouvez mettre à jour vos informations personnelles
+            </p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

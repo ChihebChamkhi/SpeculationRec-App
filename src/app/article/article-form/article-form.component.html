@@ -1,0 +1,54 @@
+<div class="main-content">
+    <div class="container-fluid">
+  
+      <div class="card mt-4">
+        <div class="card-header card-header-primary">
+          <h4 class="card-title">{{ isEdit ? 'Modifier Article' : 'Ajouter Article' }}</h4>
+          <p class="card-category">{{ isEdit ? 'Modification de l\'article' : 'Formulaire pour créer un article' }}</p>
+        </div>
+  
+        <div class="card-body" [class.opacity-50]="loading">
+          <form [formGroup]="form" (ngSubmit)="submit()">
+  
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <mat-form-field class="w-100" appearance="outline">
+                  <mat-label>Label</mat-label>
+                  <input matInput formControlName="label" placeholder="Label">
+                </mat-form-field>
+              </div>
+  
+              <div class="col-md-6 mb-3">
+                <mat-form-field class="w-100" appearance="outline">
+                  <mat-label>Spéculation</mat-label>
+                  <mat-select formControlName="fkSpeculation">
+                    <mat-option *ngFor="let s of speculations" [value]="s.id">
+                      {{ s.label }}
+                    </mat-option>
+                  </mat-select>
+                </mat-form-field>
+              </div>
+            </div>
+  
+            <div class="mb-4">
+              <mat-slide-toggle formControlName="isActif" color="primary">
+                Actif
+              </mat-slide-toggle>
+            </div>
+  
+            <div class="button-group">
+              <button mat-raised-button type="submit" [disabled]="loading" class="btn-ajouter">
+                {{ isEdit ? 'Modifier' : 'Ajouter' }}
+              </button>
+              <button mat-raised-button type="button" (click)="cancel()" [disabled]="loading" class="btn-annuler">
+                Annuler
+              </button>
+            </div>
+  
+          </form>
+        </div>
+      </div>
+  
+    </div>
+  </div>
+  

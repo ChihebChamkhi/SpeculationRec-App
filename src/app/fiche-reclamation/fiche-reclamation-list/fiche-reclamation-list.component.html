@@ -1,0 +1,63 @@
+<div class="main-content">
+  <div class="container-fluid">
+    <div class="card">
+      <div class="card-header card-header-primary">
+        <h4 class="card-title">Fiches de réclamation</h4>
+        <p class="card-category">Liste des fiches actives</p>
+      </div>
+
+      <div class="card-body">
+        <div *ngIf="loading">Chargement...</div>
+
+        <div class="table-responsive" *ngIf="!loading">
+          <table class="table">
+            <thead class="text-primary">
+              <th>Centre</th>
+              <th>Type Réclamation</th>
+              <th>Usine</th>
+              <th>Lot</th>
+              <th>Quantité</th>
+              <th>Numéro Bâtiment</th>
+              <th>Date Réclamation</th>
+              <th>Actif</th>
+              <th style="width:140px">Actions</th>
+            </thead>
+            <tbody>
+              <tr *ngFor="let f of fiches">
+                <td>{{ f.centreLabel }}</td>
+                <td>{{ f.recSousTypeLabel }}</td>
+                <td>{{ f.usineName }}</td>
+                <td>{{ f.lot }}</td>
+                <td>{{ f.quantite }}</td>
+                <td>{{ f.numeroBatiment }}</td>
+                <td>{{ f.dateReclamation | date:'short' }}</td>
+              
+              
+                <td>
+                  <span class="badge" [ngClass]="f.isActif ? 'badge-success' : 'badge-danger'">
+                    {{ f.isActif ? 'Oui' : 'Non' }}
+                  </span>
+                </td>
+                <td>
+                  <button mat-raised-button class="btn btn-primary btn-sm" (click)="editFiche(f)">
+                    <i class="material-icons">edit</i>
+                  </button>
+                  <button mat-raised-button class="btn btn-danger btn-sm" (click)="deleteFiche(f)">
+                    <i class="material-icons">delete</i>
+                  </button>
+                </td>
+              </tr>
+              <tr *ngIf="fiches.length === 0">
+                <td colspan="19">Aucune fiche.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <button class="fab-add" (click)="addFiche()" mat-fab aria-label="Ajouter">
+      <i class="material-icons">add</i>
+    </button>
+  </div>
+</div>

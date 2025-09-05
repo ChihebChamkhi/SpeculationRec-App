@@ -1,0 +1,22 @@
+.fab-add {
+    position: fixed;
+    bottom: auto;
+    left: auto;
+    right: 24px;
+    z-index: 1000;
+    background: #9c27b0;
+    color: #fff;
+    border: none;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    box-shadow: 0 3px 5px rgba(0,0,0,.3);
+    cursor: pointer;
+  }
+  
+  .fab-add:hover { opacity: 0.95; }
+  
+  .badge { padding: 6px 10px; border-radius: 12px; font-size: 12px; }
+  .badge-success { background: #4caf50; color: white; }
+  .badge-danger { background: #f44336; color: white; }
+  

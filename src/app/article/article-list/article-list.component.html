@@ -1,0 +1,55 @@
+<div class="main-content">
+    <div class="container-fluid">
+  
+      <div class="card">
+        <div class="card-header card-header-primary">
+          <h4 class="card-title">Articles</h4>
+          <p class="card-category">Liste des articles actifs</p>
+        </div>
+  
+        <div class="card-body">
+          <div *ngIf="loading">Chargement...</div>
+  
+          <div class="table-responsive" *ngIf="!loading">
+            <table class="table">
+              <thead class="text-primary">
+                <th>Label</th>
+                <th>Speculation</th>
+                <th>Actif</th>
+                <th style="width:140px">Actions</th>
+              </thead>
+              <tbody>
+                <tr *ngFor="let a of articles">
+                  <td>{{ a.label }}</td>
+                  <td>{{ a.speculationLabel }}</td>
+                  <td>
+                    <span class="badge" [ngClass]="a.isActif ? 'badge-success' : 'badge-danger'">
+                      {{ a.isActif ? 'Oui' : 'Non' }}
+                    </span>
+                  </td>
+                  <td>
+                    <button mat-raised-button class="btn btn-primary btn-sm" (click)="editArticle(a)">
+                      <i class="material-icons">edit</i>
+                    </button>
+                    <button mat-raised-button class="btn btn-danger btn-sm" (click)="deleteArticle(a)">
+                      <i class="material-icons">delete</i>
+                    </button>
+                  </td>
+                </tr>
+                <tr *ngIf="articles.length === 0">
+                  <td colspan="4">Aucun article.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+  
+      <!-- Floating Add Button -->
+      <button class="fab-add" (click)="addArticle()" mat-fab aria-label="Ajouter">
+        <i class="material-icons">add</i>
+      </button>
+  
+    </div>
+  </div>
+  

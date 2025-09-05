@@ -1,0 +1,52 @@
+<div class="main-content">
+    <div class="container-fluid">
+      <div class="card">
+        <div class="card-header card-header-primary">
+          <h4 class="card-title">Types de Réclamation</h4>
+          <p class="card-category">Liste des types actifs</p>
+        </div>
+  
+        <div class="card-body">
+          <div *ngIf="loading">Chargement...</div>
+  
+          <div class="table-responsive" *ngIf="!loading">
+            <table class="table">
+              <thead class="text-primary">
+                <th>Label</th>
+                <th>Actif</th>
+                <th style="width:140px">Actions</th>
+              </thead>
+              <tbody>
+                <tr *ngFor="let t of types">
+                  <td>{{ t.label }}</td>
+                  <td>
+                    <span class="badge" [ngClass]="t.isActif ? 'badge-success' : 'badge-danger'">
+                      {{ t.isActif ? 'Oui' : 'Non' }}
+                    </span>
+                  </td>
+                  <td>
+                    <button mat-raised-button class="btn btn-primary btn-sm" (click)="edit(t)">
+                      <i class="material-icons">edit</i>
+                    </button>
+                    <button mat-raised-button class="btn btn-danger btn-sm" (click)="delete(t)">
+                      <i class="material-icons">delete</i>
+                    </button>
+                  </td>
+                </tr>
+                <tr *ngIf="types.length === 0">
+                  <td colspan="3">Aucun type de réclamation.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+  
+      <!-- Floating Add Button -->
+      <button class="fab-add" (click)="add()" mat-fab aria-label="Ajouter">
+        <i class="material-icons">add</i>
+      </button>
+  
+    </div>
+  </div>
+  

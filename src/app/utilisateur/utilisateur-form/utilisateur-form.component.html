@@ -1,0 +1,94 @@
+<div class="main-content">
+  <div class="container-fluid">
+
+    <div class="card mt-4">
+      <div class="card-header card-header-primary">
+        <h4 class="card-title">{{ isEdit ? 'Modifier Utilisateur' : 'Ajouter Utilisateur' }}</h4>
+        <p class="card-category">{{ isEdit ? 'Modification de l\'utilisateur' : 'Formulaire pour créer un utilisateur' }}</p>
+      </div>
+
+      <div class="card-body" [class.opacity-50]="loading">
+        <form [formGroup]="form" (ngSubmit)="submit()">
+
+          <!-- First Row: Nom & Prénom / Matricule -->
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <mat-form-field class="w-100" appearance="outline">
+                <mat-label>Nom & Prénom</mat-label>
+                <input matInput formControlName="nomPrenom" placeholder="Nom et prénom">
+              </mat-form-field>
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <mat-form-field class="w-100" appearance="outline">
+                <mat-label>Matricule</mat-label>
+                <input matInput formControlName="matricule" placeholder="Matricule">
+              </mat-form-field>
+            </div>
+          </div>
+
+          <!-- Second Row: Email / Role -->
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <mat-form-field class="w-100" appearance="outline">
+                <mat-label>Email</mat-label>
+                <input matInput formControlName="adresseMessagerie" placeholder="Email">
+              </mat-form-field>
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <mat-form-field class="w-100" appearance="outline">
+                <mat-label>Role</mat-label>
+                <mat-select formControlName="role">
+                  <mat-option *ngFor="let r of roles" [value]="r.value">
+                    {{ r.label| splitCamelCase }}
+                  </mat-option>
+                </mat-select>
+              </mat-form-field>
+            </div>
+          </div>
+
+          <!-- Password and Password Confirm -->
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <mat-form-field class="w-100" appearance="outline">
+                <mat-label>Mot de passe</mat-label>
+                <input matInput [type]="hidePassword ? 'password' : 'text'" formControlName="password" placeholder="Mot de passe">
+                <button mat-icon-button matSuffix type="button" (click)="hidePassword = !hidePassword">
+                  <mat-icon>{{ hidePassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+                </button>
+                <mat-hint>Au moins 6 caractères, lettres et chiffres</mat-hint>
+              </mat-form-field>
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <mat-form-field class="w-100" appearance="outline">
+                <mat-label>Confirmer mot de passe</mat-label>
+                <input matInput [type]="hidePassword ? 'password' : 'text'" formControlName="passwordConfirm" placeholder="Confirmer mot de passe">
+              </mat-form-field>
+            </div>
+          </div>
+
+          <!-- Actif toggle -->
+          <div class="mb-4">
+            <mat-slide-toggle formControlName="isActif" color="primary">
+              Actif
+            </mat-slide-toggle>
+          </div>
+
+          <!-- Buttons -->
+          <div class="button-group">
+            <button mat-raised-button type="submit" [disabled]="loading" class="btn-ajouter">
+              {{ isEdit ? 'Modifier' : 'Ajouter' }}
+            </button>
+            <button mat-raised-button type="button" (click)="cancel()" [disabled]="loading" class="btn-annuler">
+              Annuler
+            </button>
+          </div>
+
+        </form>
+      </div>
+    </div>
+
+  </div>
+</div>
